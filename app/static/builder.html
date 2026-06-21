@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAR·AI — Data builder</title>
+  <style>
+    *{box-sizing:border-box} body{font-family:system-ui,sans-serif;margin:0;background:#f5f5f5;color:#1a1a1a}
+    .shell{max-width:1100px;margin:0 auto;padding:20px}
+    .card,.topbar{background:#fff;border:1px solid #e5e5e5;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+    .topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;margin-bottom:16px}
+    .title{font-size:24px;font-weight:800}.sub{font-size:12px;color:#666;margin-top:4px}
+    .card{padding:16px}
+    input,textarea,select{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:12px;font:inherit}
+    button,a.btn{padding:10px 14px;border-radius:12px;border:1px solid #185FA5;background:#185FA5;color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+    button.secondary,a.btn.secondary{background:#fff;color:#185FA5}
+    .muted{font-size:12px;color:#666}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{font-size:11px;background:#eef6ff;border:1px solid #cce2ff;border-radius:999px;padding:4px 8px;color:#185FA5}
+    .hint{font-size:11px;color:#6a6a6a;line-height:1.4;margin-top:6px}
+    .ok{color:#1b7f3b}.warn{color:#9a6800}.err{color:#b94d3a}.hidden{display:none}
+    .lang-toggle{display:flex;gap:0;border:1px solid #ddd;border-radius:999px;overflow:hidden}
+    .lang-toggle button{padding:6px 14px;border:none;border-radius:0;background:#fff;color:#444;font-weight:600;font-size:12px;cursor:pointer}
+    .lang-toggle button.active{background:#185FA5;color:#fff}
+    /* ---- builder ---- */
+    .builder-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .builder-list{display:grid;gap:8px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:#fff;padding:10px 0;margin-bottom:10px;z-index:3;border-bottom:1px solid #eee}
+    .tab{padding:8px 14px;border:1px solid #ddd;border-radius:999px;cursor:pointer;background:#fff;font-weight:600;font-size:13px;user-select:none}
+    .tab.active{background:#185FA5;color:#fff;border-color:#185FA5}
+    .builder-gh{font-weight:700;color:#185FA5;margin:16px 0 4px;font-size:14px}
+    .builder-ch{font-size:12px;color:#666;margin:8px 0 2px;font-weight:600}
+    .builder-n{display:grid;grid-template-columns:1fr 160px;gap:10px;align-items:start;padding:8px 10px;border:1px solid #eef2f7;border-radius:8px;background:#fff}
+    .builder-n .bn-code{font-weight:700;color:#185FA5;font-size:12px}
+    .builder-n .bn-desc{font-size:12px;color:#333;display:block;margin-top:2px;line-height:1.4}
+    .builder-n .bn-input{display:flex;gap:6px;align-items:center}
+    .builder-n .bn-unit{font-size:12px;color:#777;flex:none}
+    .builder-q{padding:8px 10px;border:1px solid #eef2f7;border-radius:8px;background:#fff}
+    .builder-q .bq-code{font-weight:700;color:#185FA5;font-size:12px}
+    .builder-q .bq-desc{font-size:12px;color:#333;display:block;margin:2px 0 6px;line-height:1.4}
+    .builder-q .bq-controls{display:grid;grid-template-columns:120px 1fr;gap:8px;align-items:start}
+    .builder-q select{padding:8px}
+    .builder-q textarea{min-height:44px;resize:vertical}
+    .e-uploader{border:1px dashed #b8cce4;border-radius:10px;padding:12px;margin:6px 0 14px;background:#f7faff}
+    .e-uploader .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .e-status{font-size:12px;color:#555;margin:8px 0 0;font-weight:600}
+    .e-sugg{display:grid;grid-template-columns:130px 1fr auto;gap:8px;align-items:start;padding:8px 10px;border:1px solid #eef2f7;border-radius:8px;background:#fff;margin-top:6px}
+    .e-sugg select{padding:6px;font-size:12px}
+    .e-sugg .e-sugg-text{font-size:12px;color:#333;line-height:1.4}
+    .e-sugg .e-sugg-actions{display:flex;gap:6px}
+    .e-sugg button{padding:6px 10px;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div>
+        <div class="title" data-i18n="b.title">SAR·AI — Data builder</div>
+      </div>
+      <div class="row" style="align-items:center">
+        <a class="btn secondary" href="/" data-i18n="b.back">← Back to report generator</a>
+        <div class="lang-toggle" role="group" aria-label="UI language">
+          <button id="uiLangEn" class="active" type="button">EN</button>
+          <button id="uiLangBg" type="button">BG</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="hint" data-i18n="b.intro">Fill in your programme's values below, then download the JSON files or send them straight to the report generator.</p>
+      <div class="builder-bar">
+        <button id="useBtn" data-i18n="b.use">→ Use in report generator</button>
+        <button class="secondary" id="dlPrimaryBtn" data-i18n="b.dlPrimary">Download primary_data.json</button>
+        <button class="secondary" id="dlQscoresBtn" data-i18n="b.dlQscores">Download q_scores.json</button>
+        <button class="secondary" id="dlEvidenceBtn" data-i18n="b.dlEvidence">Download evidence_notes.md</button>
+        <button class="secondary" id="clearBtn" data-i18n="b.clear">Clear form</button>
+      </div>
+      <p class="hint" id="builderNote" data-i18n="b.note">Blank N-indicator values are written as 0; Q-indicators left unscored are written as 0. Canonical Q-scale: 0 / 4 / 7 / 9.</p>
+      <div id="builderLoading" class="muted" data-i18n="b.loading">Loading the official indicator catalogue…</div>
+      <div id="builderBody" class="hidden">
+        <div class="tabs" id="builderTabs">
+          <div class="tab active" data-tab="primary" data-i18n="b.tab.primary">Primary data (N)</div>
+          <div class="tab" data-tab="qscores" data-i18n="b.tab.qscores">Q-scores</div>
+          <div class="tab" data-tab="evidence" data-i18n="b.tab.evidence">Evidence</div>
+        </div>
+        <div id="tab-primary" class="tabpane">
+          <h3 data-i18n="b.nTitle">Primary data — N-indicators (quantitative)</h3>
+          <div id="builderNList" class="builder-list"></div>
+        </div>
+        <div id="tab-qscores" class="tabpane hidden">
+          <h3 data-i18n="b.qTitle">Q-scores — qualitative indicators</h3>
+          <div id="builderQList" class="builder-list"></div>
+        </div>
+        <div id="tab-evidence" class="tabpane hidden">
+          <h3 data-i18n="b.eTitle">Evidence notes (optional)</h3>
+          <p class="hint" data-i18n="b.eIntro">Facts that support each standard — quoted as citations in the report. Leave a standard blank to use the bundled default.</p>
+          <div class="e-uploader">
+            <div class="row">
+              <input type="file" id="eFile" accept=".pdf,.docx,.txt,.md">
+              <button class="secondary" id="eExtractBtn" data-i18n="b.eExtract">Extract evidence from a document</button>
+            </div>
+            <p class="hint" data-i18n="b.eUploadHint">Upload one of the institution's own documents (QA manual, regulations, annual report — PDF/DOCX/TXT). The system extracts candidate facts and suggests a standard for each; you review, re-assign and add the ones you want.</p>
+            <div class="e-status hidden" id="eStatus"></div>
+            <div id="eSuggestions"></div>
+          </div>
+          <div id="builderEList" class="builder-list"></div>
+        </div>
+        <div class="builder-bar" style="margin-top:14px">
+          <button id="useBtn2" data-i18n="b.use">→ Use in report generator</button>
+          <button class="secondary" id="dlPrimaryBtn2" data-i18n="b.dlPrimary">Download primary_data.json</button>
+          <button class="secondary" id="dlQscoresBtn2" data-i18n="b.dlQscores">Download q_scores.json</button>
+          <button class="secondary" id="dlEvidenceBtn2" data-i18n="b.dlEvidence">Download evidence_notes.md</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+const I18N = {
+  en: {
+    'b.title': 'SAR·AI — Data builder',
+    'b.sub': 'Generate primary_data.json and q_scores.json from a form — no hand-editing.',
+    'b.back': '← Back to report generator',
+    'b.intro': 'Fill in your programme’s values below, then download the JSON files or send them straight to the report generator with “Use in report generator”.',
+    'b.nTitle': 'Primary data — N-indicators (quantitative)',
+    'b.qTitle': 'Q-scores — qualitative indicators',
+    'b.dlPrimary': 'Download primary_data.json',
+    'b.dlQscores': 'Download q_scores.json',
+    'b.use': '→ Use in report generator',
+    'b.clear': 'Clear form',
+    'b.note': 'Blank N-indicator values are written as 0; Q-indicators left unscored are written as 0. Canonical Q-scale: 0 / 4 / 7 / 9.',
+    'b.loading': 'Loading the official indicator catalogue…',
+    'b.error': 'Could not load the indicator catalogue. Is the server running?',
+    'b.scoreNone': '— not scored —',
+    'b.justifPlaceholder': 'Justification / evidence (optional)',
+    'b.standard': 'Standard',
+    'b.criterion': 'Criterion',
+    'b.tab.primary': 'Primary data (N)',
+    'b.tab.qscores': 'Q-scores',
+    'b.tab.evidence': 'Evidence',
+    'b.eTitle': 'Evidence notes (optional)',
+    'b.eIntro': 'Facts that support each standard — quoted as citations in the generated report. One fact per line. Leave a standard blank to fall back to the bundled default.',
+    'b.ePlaceholder': 'Supporting facts for this standard — one per line…',
+    'b.dlEvidence': 'Download evidence_notes.md',
+    'b.eExtract': 'Extract evidence from a document',
+    'b.eUploadHint': 'Upload one of the institution’s own documents (QA manual, regulations, annual report — PDF/DOCX/TXT). The system extracts candidate facts and suggests a standard for each; you review, re-assign and add the ones you want.',
+    'b.eExtracting': 'Reading the document…',
+    'b.eFound': 'candidate facts — pick a standard and add the ones you want:',
+    'b.eNone': 'No usable text found in this document.',
+    'b.eErr': 'Could not read this document.',
+    'b.eAdd': 'Add',
+    'b.eDismiss': 'Dismiss',
+  },
+  bg: {
+    'b.title': 'SAR·AI — Конструктор на данни',
+    'b.sub': 'Генерирайте primary_data.json и q_scores.json чрез формуляр — без ръчно редактиране.',
+    'b.back': '← Назад към генератора на доклади',
+    'b.intro': 'Въведете стойностите за Вашата програма по-долу, след което изтеглете JSON файловете или ги изпратете директно към генератора на доклади чрез „Използване в генератора“.',
+    'b.nTitle': 'Първични данни — N-показатели (количествени)',
+    'b.qTitle': 'Q-оценки — качествени показатели',
+    'b.dlPrimary': 'Изтегляне на primary_data.json',
+    'b.dlQscores': 'Изтегляне на q_scores.json',
+    'b.use': '→ Използване в генератора',
+    'b.clear': 'Изчистване',
+    'b.note': 'Празните стойности на N-показателите се записват като 0; неоценените Q-показатели се записват като 0. Канонична скала: 0 / 4 / 7 / 9.',
+    'b.loading': 'Зареждане на официалния каталог с показатели…',
+    'b.error': 'Каталогът с показатели не можа да се зареди. Стартиран ли е сървърът?',
+    'b.scoreNone': '— без оценка —',
+    'b.justifPlaceholder': 'Обосновка / доказателство (по избор)',
+    'b.standard': 'Стандарт',
+    'b.criterion': 'Критерий',
+    'b.tab.primary': 'Първични данни (N)',
+    'b.tab.qscores': 'Q-оценки',
+    'b.tab.evidence': 'Доказателства',
+    'b.eTitle': 'Бележки за доказателствата (по избор)',
+    'b.eIntro': 'Факти в подкрепа на всеки стандарт — цитират се в генерирания доклад. По един факт на ред. Оставете стандарт празен, за да се използва вграденият набор.',
+    'b.ePlaceholder': 'Подкрепящи факти за този стандарт — по един на ред…',
+    'b.dlEvidence': 'Изтегляне на evidence_notes.md',
+    'b.eExtract': 'Извличане на доказателства от документ',
+    'b.eUploadHint': 'Качете документ на институцията (наръчник по качество, правилник, годишен отчет — PDF/DOCX/TXT). Системата извлича факти-кандидати и предлага стандарт за всеки; Вие преглеждате, преразпределяте и добавяте желаните.',
+    'b.eExtracting': 'Четене на документа…',
+    'b.eFound': 'факта-кандидати — изберете стандарт и добавете желаните:',
+    'b.eNone': 'Не е намерен използваем текст в този документ.',
+    'b.eErr': 'Документът не можа да бъде прочетен.',
+    'b.eAdd': 'Добавяне',
+    'b.eDismiss': 'Отхвърляне',
+  },
+};
+
+let UI_LANG = localStorage.getItem('sarUiLang') || 'en';
+let N_CATALOG = [], STANDARDS_RAW = [], Q_CATALOG = [];
+const nValues = {};   // indicator -> value (string)
+const qState = {};    // q code -> {score, justification}
+const evidenceByStd = {}; // standard number -> evidence text (one fact per line)
+let evidenceSuggestions = []; // candidate facts mined from an uploaded document, pending human review
+let builderRendered = false;
+let _catalogPromise = null;
+
+// Autosave the in-progress form to localStorage so navigating away to the
+// report generator and back doesn't lose what you've typed.
+const DRAFT_KEY = 'sarBuilderDraft';
+function saveDraft(){
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({nValues, qState, evidenceByStd})); } catch(e){}
+}
+function loadDraft(){
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+    if(d.nValues) Object.assign(nValues, d.nValues);
+    if(d.qState) Object.assign(qState, d.qState);
+    if(d.evidenceByStd) Object.assign(evidenceByStd, d.evidenceByStd);
+  } catch(e){}
+}
+
+function tr(key){ return (I18N[UI_LANG] && I18N[UI_LANG][key]) || I18N.en[key] || key; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+// Indicator descriptions in the data are Bulgarian; the API also supplies an
+// English translation (description_en). Show the one matching the UI language.
+function descOf(obj){ return (UI_LANG === 'en' && obj.description_en) ? obj.description_en : (obj.description || ''); }
+
+function applyStaticTranslations(){
+  document.documentElement.lang = UI_LANG === 'bg' ? 'bg' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.getAttribute('data-i18n')); });
+  document.getElementById('uiLangEn').classList.toggle('active', UI_LANG === 'en');
+  document.getElementById('uiLangBg').classList.toggle('active', UI_LANG === 'bg');
+  if(builderRendered){ renderBuilder(); renderSuggestions(); }
+}
+function setUiLanguage(lang){
+  UI_LANG = (lang === 'bg') ? 'bg' : 'en';
+  localStorage.setItem('sarUiLang', UI_LANG);
+  applyStaticTranslations();
+}
+
+function ensureCatalog(){
+  if(_catalogPromise) return _catalogPromise;
+  _catalogPromise = (async () => {
+    const [nres, sres] = await Promise.all([fetch('/api/n-indicators'), fetch('/api/standards')]);
+    if(!nres.ok || !sres.ok) throw new Error('catalog fetch failed');
+    N_CATALOG = await nres.json();
+    STANDARDS_RAW = await sres.json();
+    Q_CATALOG = [];
+    STANDARDS_RAW.forEach(std => (std.criteria||[]).forEach(crit => (crit.q_indicators||[]).forEach(q => {
+      Q_CATALOG.push({code:q.code, standard:String(std.standard), criterion:crit.criterion, description:q.description||'', description_en:q.description_en||''});
+    })));
+  })();
+  return _catalogPromise;
+}
+
+async function init(){
+  const loading = document.getElementById('builderLoading');
+  try { await ensureCatalog(); loadDraft(); renderBuilder(); }
+  catch(e){ if(loading){ loading.textContent = tr('b.error'); loading.className = 'muted err'; } }
+}
+
+function standardTitle(stdNum){
+  const std = STANDARDS_RAW.find(s => String(s.standard) === String(stdNum)) || {};
+  return (UI_LANG==='bg' ? (std.title_bg||std.title) : (std.title_en||std.title)) || '';
+}
+
+function renderBuilder(){
+  const nParts = [];
+  let curStd = null;
+  N_CATALOG.forEach(n => {
+    const std = String(n.standard);
+    if(std !== curStd){ curStd = std; nParts.push(`<div class="builder-gh">${tr('b.standard')} ${esc(std)} — ${esc(standardTitle(std))}</div>`); }
+    const v = nValues[n.indicator];
+    const val = (v===undefined||v===null) ? '' : v;
+    const unit = n.unit ? `<span class="bn-unit">${esc(n.unit)}</span>` : '';
+    nParts.push(`<div class="builder-n">
+      <div><span class="bn-code">${esc(n.indicator)}</span><span class="bn-desc">${esc(descOf(n))}</span></div>
+      <div class="bn-input"><input type="number" step="any" inputmode="decimal" data-ind="${esc(n.indicator)}" value="${esc(val)}" placeholder="0">${unit}</div>
+    </div>`);
+  });
+  document.getElementById('builderNList').innerHTML = nParts.join('');
+
+  const qParts = [];
+  curStd = null; let curCrit = null;
+  const scoreOpts = ['','0','4','7','9'];
+  Q_CATALOG.forEach(q => {
+    if(q.standard !== curStd){ curStd = q.standard; curCrit = null; qParts.push(`<div class="builder-gh">${tr('b.standard')} ${esc(q.standard)} — ${esc(standardTitle(q.standard))}</div>`); }
+    if(q.criterion !== curCrit){ curCrit = q.criterion; qParts.push(`<div class="builder-ch">${tr('b.criterion')} ${esc(q.criterion)}</div>`); }
+    const st = qState[q.code] || {};
+    const sel = (st.score===undefined||st.score===null) ? '' : String(st.score);
+    const opts = scoreOpts.map(o => `<option value="${o}"${o===sel?' selected':''}>${o===''?esc(tr('b.scoreNone')):o}</option>`).join('');
+    qParts.push(`<div class="builder-q">
+      <div><span class="bq-code">${esc(q.code)}</span><span class="bq-desc">${esc(descOf(q))}</span></div>
+      <div class="bq-controls">
+        <select data-qcode="${esc(q.code)}" class="q-score">${opts}</select>
+        <textarea data-qcode="${esc(q.code)}" class="q-justif" rows="2" placeholder="${esc(tr('b.justifPlaceholder'))}">${esc(st.justification||'')}</textarea>
+      </div>
+    </div>`);
+  });
+  document.getElementById('builderQList').innerHTML = qParts.join('');
+
+  // ---- Evidence: one box per standard ----
+  const eParts = STANDARDS_RAW.map(std => {
+    const num = String(std.standard);
+    const val = evidenceByStd[num] || '';
+    return `<div class="builder-q">
+      <div><span class="bq-code">${tr('b.standard')} ${esc(num)}</span> <span class="bq-desc">${esc(standardTitle(num))}</span></div>
+      <textarea data-estd="${esc(num)}" class="e-note" rows="3" placeholder="${esc(tr('b.ePlaceholder'))}">${esc(val)}</textarea>
+    </div>`;
+  });
+  document.getElementById('builderEList').innerHTML = eParts.join('');
+
+  document.getElementById('builderLoading').classList.add('hidden');
+  document.getElementById('builderBody').classList.remove('hidden');
+  builderRendered = true;
+}
+
+function buildPrimaryData(){
+  // ref reproduces the Form-DP-10 row reference: <standard>.<global row number>.
+  return N_CATALOG.map((n, i) => {
+    const raw = nValues[n.indicator];
+    let num = (raw===undefined||raw===null||raw==='') ? 0 : Number(raw);
+    if(!Number.isFinite(num)) num = 0;
+    return { ref: `${n.standard}.${i+1}`, indicator: n.indicator, description: n.description, value: num, unit: n.unit||'', source: n.source||'erp' };
+  });
+}
+function buildQScores(){
+  const out = {};
+  Q_CATALOG.forEach(q => {
+    const st = qState[q.code] || {};
+    let score = (st.score===undefined||st.score===null||st.score==='') ? 0 : Number(st.score);
+    if(!Number.isFinite(score)) score = 0;
+    const j = st.justification || '';
+    out[q.code] = { code:q.code, standard:q.standard, criterion:q.criterion, score, justification:j, justification_en:j, justification_bg:j };
+  });
+  return out;
+}
+
+function buildEvidenceText(){
+  // Reproduces the bundled evidence_notes.md format: "## Standard N — Title"
+  // headers (for readability) with one "- " bullet per fact. The retriever
+  // only indexes lines starting with "- ", so each fact must be its own bullet.
+  const blocks = [];
+  STANDARDS_RAW.forEach(std => {
+    const num = String(std.standard);
+    const txt = (evidenceByStd[num] || '').trim();
+    if(!txt) return;
+    const title = (std.title_en || std.title || '').trim();
+    const bullets = txt.split('\n').map(l => l.trim()).filter(Boolean)
+      .map(l => l.startsWith('- ') ? l : ('- ' + l)).join('\n');
+    blocks.push(`## Standard ${num} — ${title}\n${bullets}`);
+  });
+  return blocks.length ? `# Evidence Notes\n\n${blocks.join('\n\n')}\n` : '';
+}
+
+function downloadJson(filename, obj){
+  const blob = new Blob([JSON.stringify(obj, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadText(filename, text){
+  const blob = new Blob([text], {type:'text/markdown'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function dlPrimary(){ await ensureCatalog(); downloadJson('primary_data.json', buildPrimaryData()); }
+async function dlQscores(){ await ensureCatalog(); downloadJson('q_scores.json', buildQScores()); }
+async function dlEvidence(){ await ensureCatalog(); downloadText('evidence_notes.md', buildEvidenceText() || '# Evidence Notes\n'); }
+
+async function useInReport(){
+  await ensureCatalog();
+  const payload = { primary_data: buildPrimaryData(), q_scores: buildQScores(), savedAt: new Date().toISOString() };
+  const ev = buildEvidenceText();
+  if(ev) payload.evidence_text = ev;
+  try { localStorage.setItem('sarBuilderDataset', JSON.stringify(payload)); } catch(e){}
+  // Hand control back to the report generator, which picks the dataset up on load.
+  window.location.href = '/';
+}
+
+function clearForm(){
+  Object.keys(nValues).forEach(k => delete nValues[k]);
+  Object.keys(qState).forEach(k => delete qState[k]);
+  Object.keys(evidenceByStd).forEach(k => delete evidenceByStd[k]);
+  evidenceSuggestions = [];
+  renderSuggestions();
+  const ef = document.getElementById('eFile'); if(ef) ef.value = '';
+  const es = document.getElementById('eStatus'); if(es){ es.textContent = ''; es.classList.add('hidden'); }
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e){}
+  if(builderRendered) renderBuilder();
+}
+
+// ---- Evidence ingestion: mine candidate facts from an uploaded document ----
+async function extractEvidence(){
+  const file = document.getElementById('eFile').files[0];
+  const status = document.getElementById('eStatus');
+  if(!file){ return; }
+  await ensureCatalog(); // need STANDARDS_RAW for the per-suggestion standard pickers
+  status.classList.remove('hidden');
+  status.textContent = tr('b.eExtracting');
+  evidenceSuggestions = [];
+  renderSuggestions();
+  try {
+    const fd = new FormData(); fd.append('file', file);
+    const r = await fetch('/api/evidence/extract', { method:'POST', body: fd });
+    if(!r.ok) throw new Error('http ' + r.status);
+    const data = await r.json();
+    const first = STANDARDS_RAW.length ? String(STANDARDS_RAW[0].standard) : '1';
+    evidenceSuggestions = (data.snippets || []).map(s => ({
+      standard: String(s.standard || '') || first, // default un-guessed snippets to the first standard
+      text: s.text,
+    }));
+    status.textContent = evidenceSuggestions.length
+      ? (evidenceSuggestions.length + ' ' + tr('b.eFound'))
+      : tr('b.eNone');
+    renderSuggestions();
+  } catch(err){
+    status.textContent = tr('b.eErr');
+  }
+}
+
+function renderSuggestions(){
+  const box = document.getElementById('eSuggestions');
+  if(!box) return;
+  if(!evidenceSuggestions.length){ box.innerHTML = ''; return; }
+  const nums = STANDARDS_RAW.map(s => String(s.standard));
+  box.innerHTML = evidenceSuggestions.map((s, i) => {
+    const opts = nums.map(n => `<option value="${esc(n)}"${n===String(s.standard)?' selected':''}>${esc(tr('b.standard'))} ${esc(n)}</option>`).join('');
+    return `<div class="e-sugg" data-i="${i}">
+      <select class="e-sugg-std">${opts}</select>
+      <div class="e-sugg-text">${esc(s.text)}</div>
+      <div class="e-sugg-actions">
+        <button class="e-sugg-add">${esc(tr('b.eAdd'))}</button>
+        <button class="secondary e-sugg-del">${esc(tr('b.eDismiss'))}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addEvidenceLine(std, text){
+  const cur = (evidenceByStd[std] || '').trim();
+  evidenceByStd[std] = cur ? (cur + '\n' + text) : text;
+  const ta = document.querySelector('textarea.e-note[data-estd="' + std + '"]');
+  if(ta) ta.value = evidenceByStd[std];
+  saveDraft();
+}
+
+// Delegated input capture (containers exist from page load).
+document.getElementById('builderNList').addEventListener('input', e => {
+  const ind = e.target.getAttribute && e.target.getAttribute('data-ind');
+  if(ind){ nValues[ind] = e.target.value; saveDraft(); }
+});
+document.getElementById('builderQList').addEventListener('input', e => {
+  const code = e.target.getAttribute && e.target.getAttribute('data-qcode');
+  if(!code) return;
+  if(!qState[code]) qState[code] = {};
+  if(e.target.classList.contains('q-score')) qState[code].score = e.target.value;
+  else if(e.target.classList.contains('q-justif')) qState[code].justification = e.target.value;
+  saveDraft();
+});
+document.getElementById('builderEList').addEventListener('input', e => {
+  const std = e.target.getAttribute && e.target.getAttribute('data-estd');
+  if(std != null && e.target.classList.contains('e-note')){ evidenceByStd[std] = e.target.value; saveDraft(); }
+});
+
+['dlPrimaryBtn','dlPrimaryBtn2'].forEach(id => document.getElementById(id).addEventListener('click', dlPrimary));
+['dlQscoresBtn','dlQscoresBtn2'].forEach(id => document.getElementById(id).addEventListener('click', dlQscores));
+['dlEvidenceBtn','dlEvidenceBtn2'].forEach(id => document.getElementById(id).addEventListener('click', dlEvidence));
+['useBtn','useBtn2'].forEach(id => document.getElementById(id).addEventListener('click', useInReport));
+document.getElementById('clearBtn').addEventListener('click', clearForm);
+document.getElementById('eExtractBtn').addEventListener('click', extractEvidence);
+document.getElementById('eSuggestions').addEventListener('change', e => {
+  if(!e.target.classList.contains('e-sugg-std')) return;
+  const row = e.target.closest('.e-sugg'); if(!row) return;
+  const i = Number(row.getAttribute('data-i'));
+  if(evidenceSuggestions[i]) evidenceSuggestions[i].standard = e.target.value;
+});
+document.getElementById('eSuggestions').addEventListener('click', e => {
+  const row = e.target.closest('.e-sugg'); if(!row) return;
+  const i = Number(row.getAttribute('data-i'));
+  if(e.target.classList.contains('e-sugg-add')){
+    addEvidenceLine(evidenceSuggestions[i].standard, evidenceSuggestions[i].text);
+    evidenceSuggestions.splice(i, 1);
+    renderSuggestions();
+    document.getElementById('eStatus').textContent = evidenceSuggestions.length
+      ? (evidenceSuggestions.length + ' ' + tr('b.eFound')) : tr('b.eNone');
+  } else if(e.target.classList.contains('e-sugg-del')){
+    evidenceSuggestions.splice(i, 1);
+    renderSuggestions();
+  }
+});
+document.getElementById('builderTabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab');
+  if(!tab) return;
+  document.querySelectorAll('#builderTabs .tab').forEach(t => t.classList.toggle('active', t === tab));
+  ['primary','qscores','evidence'].forEach(name =>
+    document.getElementById('tab-' + name).classList.toggle('hidden', name !== tab.dataset.tab));
+});
+document.getElementById('uiLangEn').addEventListener('click', () => setUiLanguage('en'));
+document.getElementById('uiLangBg').addEventListener('click', () => setUiLanguage('bg'));
+
+applyStaticTranslations();
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,461 @@
+[
+  {
+    "id_vu": 142,
+    "id_vu_par": 35000,
+    "name": "Аграрен университет - Пловдив",
+    "abbreviation": "АУ-Пловдив",
+    "index": 1,
+    "name_en": "Agricultural University - Plovdiv",
+    "abbreviation_en": "AU-Plovdiv"
+  },
+  {
+    "id_vu": 736,
+    "id_vu_par": 35746,
+    "name": "Академия за музикално, танцово и изобразително изкуство „Проф. Асен Диамандиев“ – Пловдив",
+    "abbreviation": "АМТИИ-Пловдив",
+    "index": 2,
+    "name_en": "Academy of Music, Dance and Fine Arts \"Prof. Asen Diamandiev\" - Plovdiv",
+    "abbreviation_en": "AMDFA-Plovdiv"
+  },
+  {
+    "id_vu": 815,
+    "id_vu_par": 35875,
+    "name": "Академия на Министерство на вътрешните работи",
+    "abbreviation": "Академия на МВР-София",
+    "index": 3,
+    "name_en": "Academy of the Ministry of Interior",
+    "abbreviation_en": "MoI Academy-Sofia"
+  },
+  {
+    "id_vu": 731,
+    "id_vu_par": 34383,
+    "name": "Американски университет в България",
+    "abbreviation": "АУБ-Благоевград",
+    "index": 4,
+    "name_en": "American University in Bulgaria",
+    "abbreviation_en": "AUBG-Blagoevgrad"
+  },
+  {
+    "id_vu": 114,
+    "id_vu_par": 35134,
+    "name": "Бургаски държавен университет „Проф. д-р Асен Златаров“",
+    "abbreviation": "БДУ-Бургас",
+    "index": 5,
+    "name_en": "Burgas State University \"Prof. Dr. Asen Zlatarov\"",
+    "abbreviation_en": "BSU-Burgas"
+  },
+  {
+    "id_vu": 732,
+    "id_vu_par": 34416,
+    "name": "Бургаски свободен университет",
+    "abbreviation": "БСУ-Бургас",
+    "index": 6,
+    "name_en": "Burgas Free University",
+    "abbreviation_en": "BFU-Burgas"
+  },
+  {
+    "id_vu": 734,
+    "id_vu_par": 35936,
+    "name": "Варненски свободен университет \"Черноризец Храбър\"",
+    "abbreviation": "ВСУ-Варна",
+    "index": 7,
+    "name_en": "Varna Free University \"Chernorizets Hrabar\"",
+    "abbreviation_en": "VFU-Varna"
+  },
+  {
+    "id_vu": 540,
+    "id_vu_par": 35709,
+    "name": "Великотърновски университет \"Св. св. Кирил и Методий\"",
+    "abbreviation": "ВТУ-Велико Търново",
+    "index": 8,
+    "name_en": "University of Veliko Tarnovo \"Sts. Cyril and Methodius\"",
+    "abbreviation_en": "UoVT-Veliko Tarnovo"
+  },
+  {
+    "id_vu": 743,
+    "id_vu_par": 34811,
+    "name": "Висше военновъздушно училище \"Георги Бенковски\"",
+    "abbreviation": "ВВВУ-Долна Митрополия",
+    "index": 9,
+    "name_en": "Air Force Academy \"Georgi Benkovski\"",
+    "abbreviation_en": "AFA-Dolna Mitropolia"
+  },
+  {
+    "id_vu": 245,
+    "id_vu_par": 34882,
+    "name": "Висше военноморско училище \"Н.Й.Вапцаров\"",
+    "abbreviation": "ВВМУ-Варна",
+    "index": 10,
+    "name_en": "Nikola Vaptsarov Naval Academy",
+    "abbreviation_en": "NVNA-Varna"
+  },
+  {
+    "id_vu": 613,
+    "id_vu_par": 35942,
+    "name": "Висше строително училищe \"Любен Каравелов\"",
+    "abbreviation": "ВСУ-София",
+    "index": 11,
+    "name_en": "Higher School of Civil Engineering \"Lyuben Karavelov\"",
+    "abbreviation_en": "HSCE-Sofia"
+  },
+  {
+    "id_vu": 70,
+    "id_vu_par": 35907,
+    "name": "Висше транспортно училище \"Тодор Каблешков\"",
+    "abbreviation": "ВТУ-София",
+    "index": 12,
+    "name_en": "Todor Kableshkov University of Transport",
+    "abbreviation_en": "TUT-Sofia"
+  },
+  {
+    "id_vu": 407,
+    "id_vu_par": 34490,
+    "name": "Висше училище по агробизнес и развитие на регионите - Пловдив",
+    "abbreviation": "ВУАРР-Пловдив",
+    "index": 13,
+    "name_en": "University of Agribusiness and Rural Development - Plovdiv",
+    "abbreviation_en": "UARD-Plovdiv"
+  },
+  {
+    "id_vu": 857,
+    "id_vu_par": 35729,
+    "name": "Висше училище по мениджмънт - Варна",
+    "abbreviation": "ВУМ-Варна",
+    "index": 14,
+    "name_en": "Varna University of Management",
+    "abbreviation_en": "VUM-Varna"
+  },
+  {
+    "id_vu": 964,
+    "id_vu_par": 34514,
+    "name": "Висше училище по сигурност и икономика - Пловдив",
+    "abbreviation": "ВУСИ-Пловдив",
+    "index": 15,
+    "name_en": "Higher School of Security and Economics - Plovdiv",
+    "abbreviation_en": "HSSE-Plovdiv"
+  },
+  {
+    "id_vu": 975,
+    "id_vu_par": 35121,
+    "name": "Висше училище по телекомуникации и пощи",
+    "abbreviation": "ВУТП-София",
+    "index": 16,
+    "name_en": "Higher School of Telecommunications and Posts",
+    "abbreviation_en": "HSTP-Sofia"
+  },
+  {
+    "id_vu": 522,
+    "id_vu_par": 34510,
+    "name": "Военна академия \"Г. С. Раковски\" - София",
+    "abbreviation": "ВА-София",
+    "index": 17,
+    "name_en": "Rakovski National Defence College",
+    "abbreviation_en": "MA-Sofia"
+  },
+  {
+    "id_vu": 949,
+    "id_vu_par": 35908,
+    "name": "Европейски политехнически университет",
+    "abbreviation": "ЕПУ-Перник",
+    "index": 18,
+    "name_en": "European Polytechnical University",
+    "abbreviation_en": "EPU-Pernik"
+  },
+  {
+    "id_vu": 623,
+    "id_vu_par": 34470,
+    "name": "Икономически университет - Варна",
+    "abbreviation": "ИУ-Варна",
+    "index": 19,
+    "name_en": "University of Economics - Varna",
+    "abbreviation_en": "UE-Varna"
+  },
+  {
+    "id_vu": 1244,
+    "id_vu_par": 35860,
+    "name": "Колеж по мениджмънт, търговия и маркетинг - София",
+    "abbreviation": "Колеж по МТМ-София",
+    "index": 20,
+    "name_en": "College of Management, Trade and Marketing - Sofia",
+    "abbreviation_en": "CMTM-Sofia"
+  },
+  {
+    "id_vu": 860,
+    "id_vu_par": 35332,
+    "name": "Колеж по туризъм - Благоевград",
+    "abbreviation": "КТ-Благоевград",
+    "index": 21,
+    "name_en": "College of Tourism - Blagoevgrad",
+    "abbreviation_en": "CT-Blagoevgrad"
+  },
+  {
+    "id_vu": 148,
+    "id_vu_par": 35001,
+    "name": "Лесотехнически университет",
+    "abbreviation": "ЛТУ-София",
+    "index": 22,
+    "name_en": "University of Forestry",
+    "abbreviation_en": "UF-Sofia"
+  },
+  {
+    "id_vu": 143,
+    "id_vu_par": 34602,
+    "name": "Медицински университет \"Проф. д-р Параскев Стоянов\" - Варна",
+    "abbreviation": "МУ-Варна",
+    "index": 23,
+    "name_en": "Medical University \"Prof. Dr. Paraskev Stoyanov\" - Varna",
+    "abbreviation_en": "MU-Varna"
+  },
+  {
+    "id_vu": 858,
+    "id_vu_par": 35811,
+    "name": "Медицински университет - Плевен",
+    "abbreviation": "МУ-Плевен",
+    "index": 24,
+    "name_en": "Medical University - Pleven",
+    "abbreviation_en": "MU-Pleven"
+  },
+  {
+    "id_vu": 145,
+    "id_vu_par": 35598,
+    "name": "Медицински университет - Пловдив",
+    "abbreviation": "МУ-Пловдив",
+    "index": 25,
+    "name_en": "Medical University - Plovdiv",
+    "abbreviation_en": "MU-Plovdiv"
+  },
+  {
+    "id_vu": 365,
+    "id_vu_par": 35289,
+    "name": "Медицински университет - София",
+    "abbreviation": "МУ-София",
+    "index": 26,
+    "name_en": "Medical University - Sofia",
+    "abbreviation_en": "MU-Sofia"
+  },
+  {
+    "id_vu": 954,
+    "id_vu_par": 35323,
+    "name": "Международно висше бизнес училище - Ботевград",
+    "abbreviation": "МВБУ-Ботевград",
+    "index": 27,
+    "name_en": "International Business School - Botevgrad",
+    "abbreviation_en": "IBS-Botevgrad"
+  },
+  {
+    "id_vu": 216,
+    "id_vu_par": 35885,
+    "name": "Минно-геоложки университет \"Св. Иван Рилски\"",
+    "abbreviation": "МГУ-София",
+    "index": 28,
+    "name_en": "University of Mining and Geology \"St. Ivan Rilski\"",
+    "abbreviation_en": "UMG-Sofia"
+  },
+  {
+    "id_vu": 813,
+    "id_vu_par": 35041,
+    "name": "Национален военен университет \"Васил Левски\"",
+    "abbreviation": "НВУ-Велико Търново",
+    "index": 29,
+    "name_en": "Vasil Levski National Military University",
+    "abbreviation_en": "NMU-Veliko Tarnovo"
+  },
+  {
+    "id_vu": 100,
+    "id_vu_par": 34464,
+    "name": "Национална академия за театрално и филмово изкуство \"Кръстьо Сарафов\"",
+    "abbreviation": "НАТФИЗ-София",
+    "index": 30,
+    "name_en": "Krastyo Sarafov National Academy of Theatre and Film Arts",
+    "abbreviation_en": "NATFA-Sofia"
+  },
+  {
+    "id_vu": 737,
+    "id_vu_par": 34420,
+    "name": "Национална музикална академия \"Проф. Панчо Владигеров\"",
+    "abbreviation": "НМА-София",
+    "index": 31,
+    "name_en": "Pancho Vladigerov National Academy of Music",
+    "abbreviation_en": "NAM-Sofia"
+  },
+  {
+    "id_vu": 277,
+    "id_vu_par": 35531,
+    "name": "Национална спортна академия \"Васил Левски\"",
+    "abbreviation": "НСА-София",
+    "index": 32,
+    "name_en": "Vasil Levski National Sports Academy",
+    "abbreviation_en": "NSA-Sofia"
+  },
+  {
+    "id_vu": 738,
+    "id_vu_par": 34516,
+    "name": "Национална художествена академия",
+    "abbreviation": "НХА-София",
+    "index": 33,
+    "name_en": "National Academy of Art",
+    "abbreviation_en": "NAA-Sofia"
+  },
+  {
+    "id_vu": 22,
+    "id_vu_par": 35906,
+    "name": "Нов български университет",
+    "abbreviation": "НБУ-София",
+    "index": 34,
+    "name_en": "New Bulgarian University",
+    "abbreviation_en": "NBU-Sofia"
+  },
+  {
+    "id_vu": 60,
+    "id_vu_par": 35873,
+    "name": "Пловдивски университет \"Паисий Хилендарски\"",
+    "abbreviation": "ПУ-Пловдив",
+    "index": 35,
+    "name_en": "Plovdiv University \"Paisii Hilendarski\"",
+    "abbreviation_en": "PU-Plovdiv"
+  },
+  {
+    "id_vu": 190,
+    "id_vu_par": 35714,
+    "name": "Русенски университет \"Ангел Кънчев\"",
+    "abbreviation": "РУ-Русе",
+    "index": 36,
+    "name_en": "University of Ruse \"Angel Kanchev\"",
+    "abbreviation_en": "UR-Ruse"
+  },
+  {
+    "id_vu": 44,
+    "id_vu_par": 35638,
+    "name": "Софийски университет \"Св. Климент Охридски\"",
+    "abbreviation": "СУ-София",
+    "index": 37,
+    "name_en": "Sofia University \"St. Kliment Ohridski\"",
+    "abbreviation_en": "SU-Sofia"
+  },
+  {
+    "id_vu": 324,
+    "id_vu_par": 34406,
+    "name": "Стопанска академия \"Димитър А. Ценов\" - Свищов",
+    "abbreviation": "СА-Свищов",
+    "index": 38,
+    "name_en": "D. A. Tsenov Academy of Economics - Svishtov",
+    "abbreviation_en": "TAE-Svishtov"
+  },
+  {
+    "id_vu": 856,
+    "id_vu_par": 34878,
+    "name": "Театрален колеж \"Любен Гройс\"",
+    "abbreviation": "ТК Любен Гройс-София",
+    "index": 39,
+    "name_en": "Lyuben Groys Theatre College",
+    "abbreviation_en": "TC-Sofia"
+  },
+  {
+    "id_vu": 207,
+    "id_vu_par": 34999,
+    "name": "Технически университет - Варна",
+    "abbreviation": "ТУ-Варна",
+    "index": 40,
+    "name_en": "Technical University of Varna",
+    "abbreviation_en": "TU-Varna"
+  },
+  {
+    "id_vu": 529,
+    "id_vu_par": 35002,
+    "name": "Технически университет - Габрово",
+    "abbreviation": "ТУ-Габрово",
+    "index": 41,
+    "name_en": "Technical University of Gabrovo",
+    "abbreviation_en": "TU-Gabrovo"
+  },
+  {
+    "id_vu": 56,
+    "id_vu_par": 35717,
+    "name": "Технически университет - София",
+    "abbreviation": "ТУ-София",
+    "index": 42,
+    "name_en": "Technical University of Sofia",
+    "abbreviation_en": "TU-Sofia"
+  },
+  {
+    "id_vu": 740,
+    "id_vu_par": 35822,
+    "name": "Тракийски университет - Стара Загора",
+    "abbreviation": "ТрУ-Стара Загора",
+    "index": 43,
+    "name_en": "Trakia University - Stara Zagora",
+    "abbreviation_en": "TrU-Stara Zagora"
+  },
+  {
+    "id_vu": 178,
+    "id_vu_par": 35622,
+    "name": "Университет за национално и световно стопанство",
+    "abbreviation": "УНСС-София",
+    "index": 44,
+    "name_en": "University of National and World Economy",
+    "abbreviation_en": "UNWE-Sofia"
+  },
+  {
+    "id_vu": 40,
+    "id_vu_par": 35935,
+    "name": "Университет по архитектура, строителство и геодезия",
+    "abbreviation": "УАСГ-София",
+    "index": 45,
+    "name_en": "University of Architecture, Civil Engineering and Geodesy",
+    "abbreviation_en": "UACEG-Sofia"
+  },
+  {
+    "id_vu": 814,
+    "id_vu_par": 34594,
+    "name": "Университет по библиотекознание и информационни технологии",
+    "abbreviation": "УниБИТ-София",
+    "index": 46,
+    "name_en": "University of Library Studies and Information Technologies",
+    "abbreviation_en": "ULSIT-Sofia"
+  },
+  {
+    "id_vu": 859,
+    "id_vu_par": 35764,
+    "name": "Университет по застраховане и финанси",
+    "abbreviation": "УЗФ-София",
+    "index": 47,
+    "name_en": "VUZF University (Higher School of Insurance and Finance)",
+    "abbreviation_en": "VUZF-Sofia"
+  },
+  {
+    "id_vu": 137,
+    "id_vu_par": 35716,
+    "name": "Университет по хранителни технологии",
+    "abbreviation": "УХТ-Пловдив",
+    "index": 48,
+    "name_en": "University of Food Technologies",
+    "abbreviation_en": "UFT-Plovdiv"
+  },
+  {
+    "id_vu": 71,
+    "id_vu_par": 35210,
+    "name": "Химикотехнологичен и металургичен университет - София",
+    "abbreviation": "ХТМУ-София",
+    "index": 49,
+    "name_en": "University of Chemical Technology and Metallurgy",
+    "abbreviation_en": "UCTM-Sofia"
+  },
+  {
+    "id_vu": 188,
+    "id_vu_par": 35881,
+    "name": "Шуменски университет \"Епископ Константин Преславски\"",
+    "abbreviation": "ШУ-Шумен",
+    "index": 50,
+    "name_en": "Konstantin Preslavsky University of Shumen",
+    "abbreviation_en": "ShU-Shumen"
+  },
+  {
+    "id_vu": 196,
+    "id_vu_par": 35181,
+    "name": "Югозападен университет \"Неофит Рилски\"",
+    "abbreviation": "ЮЗУ-Благоевград",
+    "index": 51,
+    "name_en": "South-West University \"Neofit Rilski\"",
+    "abbreviation_en": "SWU-Blagoevgrad"
+  }
+]

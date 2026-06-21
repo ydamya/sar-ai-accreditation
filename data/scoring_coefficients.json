@@ -1,0 +1,66 @@
+{
+  "1": [
+    {
+      "criterion": "1.1",
+      "coefficient": 0.05
+    }
+  ],
+  "2": [
+    {
+      "criterion": "2.1",
+      "coefficient": 0.06
+    }
+  ],
+  "3": [
+    {
+      "criterion": "3.1",
+      "coefficient": 0.06
+    }
+  ],
+  "4": [
+    {
+      "criterion": "4.1",
+      "coefficient": 0.06
+    }
+  ],
+  "5": [
+    {
+      "criterion": "5.1",
+      "coefficient": 0.15
+    },
+    {
+      "criterion": "5.2",
+      "coefficient": 0.25
+    }
+  ],
+  "6": [
+    {
+      "criterion": "6.1",
+      "coefficient": 0.2
+    }
+  ],
+  "7": [
+    {
+      "criterion": "7.1",
+      "coefficient": 0.05
+    }
+  ],
+  "8": [
+    {
+      "criterion": "8.1",
+      "coefficient": 0.05
+    }
+  ],
+  "9": [
+    {
+      "criterion": "9.1",
+      "coefficient": 0.04
+    }
+  ],
+  "10": [
+    {
+      "criterion": "10.1",
+      "coefficient": 0.03
+    }
+  ]
+}

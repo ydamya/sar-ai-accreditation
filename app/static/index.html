@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAR·AI Platform — NEAA Образец 1</title>
+  <style>
+    *{box-sizing:border-box} body{font-family:system-ui,sans-serif;margin:0;background:#f5f5f5;color:#1a1a1a}
+    .shell{max-width:1440px;margin:0 auto;padding:20px}
+    .card,.topbar{background:#fff;border:1px solid #e5e5e5;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+    .topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 22px;margin-bottom:16px}
+    .title{font-size:24px;font-weight:800}.sub{font-size:12px;color:#666;margin-top:4px}
+    .grid{display:grid;grid-template-columns:370px 1fr;gap:16px}
+    .card{padding:16px} label{display:block;font-size:12px;color:#666;margin:10px 0 6px}
+    input,textarea,select{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:12px;font:inherit}
+    input[type=file]{padding:8px;background:#fafafa}
+    button,a.btn{padding:10px 14px;border-radius:12px;border:1px solid #185FA5;background:#185FA5;color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+    button.secondary{background:#fff;color:#185FA5}
+    .muted{font-size:12px;color:#666}.stack{display:grid;gap:10px}
+    .steps,.history{display:grid;gap:10px}.item{padding:12px;border:1px solid #e6edf6;border-radius:12px;background:#fbfdff}
+    .item h4{margin:0 0 6px;font-size:14px}.item p{margin:0;font-size:13px;line-height:1.5}
+    .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+    .metric{padding:14px;border:1px solid #eee;border-radius:12px;background:#fafafa}
+    .metric .val{font-size:24px;font-weight:800}.metric .lbl{font-size:11px;color:#777}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tab{padding:8px 10px;border:1px solid #ddd;border-radius:999px;cursor:pointer;background:#fff}
+    .tab.active{background:#185FA5;color:#fff;border-color:#185FA5}.hidden{display:none}
+    table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;border-bottom:1px solid #efefef;text-align:left;vertical-align:top}
+    th{background:#fafafa;font-size:12px;color:#666}.section{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+    .crit{border-left:3px solid #185FA5;padding:8px 12px;margin:8px 0;background:#f8fafe;border-radius:0 8px 8px 0}
+    .qblock{border:1px solid #eef2f7;border-radius:8px;padding:10px;margin:6px 0;background:#fff}
+    .progress-shell{margin:12px 0;padding:14px 16px;border:1px solid #d3e2f3;border-radius:12px;background:#f8fbff}
+    .progress-shell.hidden{display:none}
+    .progress-step{font-size:13px;color:#185FA5;margin-bottom:8px;font-weight:600}
+    .progress-detail{font-size:12px;color:#555;margin-bottom:8px;min-height:14px}
+    .progress-bar-track{height:8px;background:#e6edf6;border-radius:999px;overflow:hidden}
+    .progress-bar-fill{height:100%;background:linear-gradient(90deg,#185FA5,#3a86d4);border-radius:999px;transition:width .35s ease-out;width:0%}
+    .progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:#777}
+    .progress-list{display:grid;gap:2px;margin-bottom:10px}
+    .progress-item{display:flex;align-items:baseline;gap:7px;font-size:12px;line-height:1.5}
+    .progress-item .ico{width:14px;text-align:center;flex:none}
+    .progress-item.done{color:#1b7f3b}
+    .progress-item.running{color:#185FA5;font-weight:700}
+    .progress-item.pending{color:#b8b8b8}
+    .progress-item .detail{color:#888;font-weight:400}
+    .suggestion{margin-top:8px;padding:8px 10px;border-radius:6px;font-size:12px;background:#f5f9ff;border-left:3px solid #cce2ff}
+    .suggestion.ok{background:#f0faf3;border-left-color:#1b7f3b}
+    .suggestion.warn{background:#fff7e6;border-left-color:#9a6800}
+    .suggestion.mid{background:#fff3f0;border-left-color:#b94d3a}
+    .qhead{display:flex;justify-content:space-between;align-items:start;gap:10px}
+    .qcode{font-weight:700;color:#185FA5}.qscore{font-weight:700}
+    .qscore.good{color:#1b7f3b}.qscore.mid{color:#9a6800}.qscore.bad{color:#b94d3a}
+    ul{margin:8px 0 0 18px;padding:0}.row{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:11px;background:#eef6ff;border:1px solid #cce2ff;border-radius:999px;padding:4px 8px;color:#185FA5}
+    .hint{font-size:11px;color:#6a6a6a;line-height:1.4;margin-top:6px}
+    .ok{color:#1b7f3b}.warn{color:#9a6800}.err{color:#b94d3a}
+    .lang-toggle{display:flex;gap:0;border:1px solid #ddd;border-radius:999px;overflow:hidden}
+    .lang-toggle button{padding:6px 14px;border:none;border-radius:0;background:#fff;color:#444;font-weight:600;font-size:12px;cursor:pointer}
+    .lang-toggle button.active{background:#185FA5;color:#fff}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div>
+        <div class="title">SAR·AI Platform</div>
+      </div>
+      <div class="row" style="align-items:center">
+        <div class="lang-toggle" role="group" aria-label="UI language">
+          <button id="uiLangEn" class="active" type="button">EN</button>
+          <button id="uiLangBg" type="button">BG</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3 data-i18n="config.title">Project configuration</h3>
+        <label data-i18n="config.programme">Programme name</label><input id="programme_name" data-i18n-placeholder="config.programme.placeholder" placeholder="e.g. Modern Philosophical Doctrines" />
+        <label data-i18n="config.institution">Institution</label>
+        <select id="institution_id"><option value="">— select —</option></select>
+        <label data-i18n="config.field">Field code</label><input id="field_code" data-i18n-placeholder="config.field.placeholder" placeholder="e.g. 2.3 Philosophy" />
+        <label data-i18n="config.period">Period</label><input id="period" data-i18n-placeholder="config.period.placeholder" placeholder="e.g. 2018–2023" />
+        <label data-i18n="config.language">Report language</label>
+        <select id="language">
+          <option value="en" data-i18n="config.language.en">English</option>
+          <option value="bg" data-i18n="config.language.bg">Български (Bulgarian)</option>
+        </select>
+
+        <label data-i18n="config.model">AI model</label>
+        <select id="model">
+          <option value="" data-i18n="config.model.default">Server default</option>
+        </select>
+        <p class="hint" data-i18n="config.model.hint">Only models installed in Ollama are listed. Applies when AI generation is on; otherwise the report uses deterministic templates.</p>
+
+        <hr style="border:none;border-top:1px solid #eee;margin:16px 0" />
+        <h3 data-i18n="dataset.title">Custom dataset</h3>
+        <a class="btn secondary" href="/builder" id="openBuilderLink" style="display:block;text-align:center;margin:8px 0" data-i18n="dataset.openBuilder">🧮 Build a dataset from a form →</a>
+        <label data-i18n="dataset.primary">Primary data JSON</label><input id="primaryFile" type="file" accept=".json,application/json" />
+        <label data-i18n="dataset.qscores">Q-scores JSON</label><input id="qScoresFile" type="file" accept=".json,application/json" />
+        <label data-i18n="dataset.evidence">Evidence notes</label><input id="evidenceFile" type="file" accept=".md,.txt,text/plain" />
+        <p class="hint" data-i18n="dataset.hint">Leave files empty to use the bundled dataset.</p>
+        <p class="muted" id="datasetStatus" data-i18n="dataset.status.default">Using bundled default dataset.</p>
+        <p class="muted ok hidden" id="builderActive"><span data-i18n="dataset.builderActive">Using data prepared in the builder.</span> · <a href="#" id="clearBuilderData" data-i18n="dataset.clearBuilder">Clear</a></p>
+
+        <div class="row" style="margin-top:14px">
+          <button id="runBtn" data-i18n="config.runBtn">Generate report</button>
+          <button class="secondary" id="resetBtn" data-i18n="config.resetBtn">Reset view</button>
+        </div>
+        <p class="muted" id="statusText" data-i18n="status.ready" style="margin-top:10px">Ready.</p>
+
+        <hr style="border:none;border-top:1px solid #eee;margin:16px 0" />
+        <h3 data-i18n="history.title">Recent runs</h3>
+        <div class="history" id="runHistory"></div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <h3 data-i18n="pipeline.title">Pipeline execution</h3>
+          <div class="progress-shell hidden" id="progressShell">
+            <div class="progress-list" id="progressList"></div>
+            <div class="progress-bar-track"><div class="progress-bar-fill" id="progressBar"></div></div>
+            <div class="progress-meta">
+              <span id="progressStepCount">step 0/14</span>
+              <span id="progressElapsed">elapsed 0s</span>
+            </div>
+          </div>
+          <div class="steps" id="steps"></div>
+          <div class="row" style="margin-top:12px">
+            <a class="btn hidden" id="downloadLink" href="#" data-i18n="pipeline.download">Download DOCX</a>
+            <a class="btn secondary hidden" id="xlsxLink" href="#" data-i18n="pipeline.xlsx">Download XLSX</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs">
+            <div class="tab active" data-tab="overview" data-i18n="tab.overview">Overview</div>
+            <div class="tab" data-tab="data" data-i18n="tab.data">Primary data</div>
+            <div class="tab" data-tab="report" data-i18n="tab.report">Report sections</div>
+            <div class="tab" data-tab="swot" data-i18n="tab.swot">SWOT</div>
+            <div class="tab" data-tab="plan" data-i18n="tab.plan">Action plan</div>
+            <div class="tab" data-tab="insights" data-i18n="tab.insights">AI insights</div>
+            <div class="tab" data-tab="validation" data-i18n="tab.validation">Validation</div>
+          </div>
+
+          <div id="tab-overview">
+            <div class="metrics" id="metrics"></div>
+          </div>
+          <div id="tab-data" class="hidden">
+            <table>
+              <thead><tr>
+                <th data-i18n="table.ref">Ref</th>
+                <th data-i18n="table.description">Description</th>
+                <th data-i18n="table.value">Value</th>
+                <th data-i18n="table.indicator">Indicator</th>
+                <th data-i18n="table.source">Source</th>
+              </tr></thead>
+              <tbody id="dataBody"></tbody>
+            </table>
+          </div>
+          <div id="tab-report" class="hidden"></div>
+          <div id="tab-swot" class="hidden"></div>
+          <div id="tab-plan" class="hidden"></div>
+          <div id="tab-insights" class="hidden"></div>
+          <div id="tab-validation" class="hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+const I18N = {
+  en: {
+    'topbar.sub': 'NEAA Образец 1 — produces DOCX SAR and filled Form-DP-10 XLSX',
+    'topbar.tag.docx': 'DOCX',
+    'topbar.tag.xlsx': 'XLSX',
+    'config.title': 'Project configuration',
+    'config.programme': 'Programme name',
+    'config.programme.placeholder': 'e.g. Modern Philosophical Doctrines',
+    'config.institution': 'Institution (NACID registry)',
+    'config.field': 'Field code',
+    'config.field.placeholder': 'e.g. 2.3 Philosophy',
+    'config.period': 'Period',
+    'config.period.placeholder': 'e.g. 2018–2023',
+    'config.language': 'Report language',
+    'config.language.en': 'English',
+    'config.language.bg': 'Български (Bulgarian)',
+    'config.model': 'AI model',
+    'config.model.default': 'Server default',
+    'config.model.hint': 'Only models installed in Ollama are listed. Applies when AI generation is on; otherwise the report uses deterministic templates.',
+    'config.runBtn': 'Generate report',
+    'config.resetBtn': 'Reset view',
+    'dataset.title': 'Custom dataset',
+    'dataset.primary': 'Primary data JSON',
+    'dataset.standards': 'Standards JSON',
+    'dataset.qscores': 'Q-scores JSON',
+    'dataset.evidence': 'Evidence notes',
+    'dataset.hint': 'Leave files empty to use the bundled dataset.',
+    'dataset.openBuilder': '🧮 Build a dataset from a form →',
+    'dataset.builderActive': 'Using data prepared in the builder.',
+    'dataset.clearBuilder': 'Clear',
+    'dataset.status.default': 'Using bundled default dataset.',
+    'dataset.status.custom': 'Custom dataset loaded for: {parts}.',
+    'dataset.part.primary': 'primary data',
+    'dataset.part.standards': 'standards',
+    'dataset.part.qscores': 'Q-scores',
+    'dataset.part.evidence': 'evidence',
+    'status.ready': 'Ready.',
+    'status.running': 'Running full pipeline...',
+    'status.queued': 'Queued (job {jobId}); waiting for the worker to pick it up...',
+    'status.runningJob': 'Job {status} · elapsed {elapsed}s',
+    'progress.stepCount': 'step {idx}/{total}',
+    'progress.elapsed': 'elapsed {elapsed}s',
+    'status.completed': 'Completed at {time}',
+    'status.error': 'Error: {message}',
+    'history.title': 'Recent runs',
+    'history.empty': 'No runs yet.',
+    'history.run': 'Run',
+    'pipeline.title': 'Pipeline execution',
+    'pipeline.download': 'Download DOCX',
+    'pipeline.xlsx': 'Download XLSX',
+    'tab.overview': 'Overview',
+    'tab.data': 'Primary data',
+    'tab.report': 'Report sections',
+    'tab.swot': 'SWOT',
+    'tab.plan': 'Action plan',
+    'tab.insights': 'AI insights',
+    'tab.validation': 'Validation',
+    'suggestion.aiSuggests': 'AI reviewer suggests',
+    'suggestion.match': 'matches',
+    'suggestion.softer': 'lower — review',
+    'suggestion.stricter': 'higher',
+    'suggestion.na': 'no suggestion',
+    'insights.clean': 'No insights flagged',
+    'insights.cleanDetail': 'The AI reviewer did not find inconsistencies, evidence gaps, or cross-cutting issues worth flagging.',
+    'table.ref': 'Ref',
+    'table.description': 'Description',
+    'table.value': 'Value',
+    'table.indicator': 'Indicator',
+    'table.source': 'Source',
+    'metric.staff': 'Habilitated staff',
+    'metric.doctoral': 'Active doctoral students',
+    'metric.publications': 'Avg WoS/Scopus / yr',
+    'metric.employability': 'Employability %',
+    'metric.score': 'Programme score',
+    'section.standard': 'Standard',
+    'section.criterion': 'Criterion',
+    'section.coefficient': 'Coefficient',
+    'section.standardScore': 'Standard score',
+    'section.criterionScore': 'Criterion score',
+    'section.qscore': 'Q-score',
+    'section.justification': 'Justification',
+    'section.indicatorAnalysis': 'Bound N-indicators',
+    'plan.id': 'ID',
+    'plan.std': 'Std',
+    'plan.criterion': 'Crit',
+    'plan.q': 'Q-code',
+    'plan.priority': 'Priority',
+    'plan.issue': 'Issue',
+    'plan.action': 'Action',
+    'plan.owner': 'Owner',
+    'plan.deadline': 'Deadline',
+    'plan.kpi': 'KPI',
+    'val.severity': 'Severity',
+    'val.indicator': 'Indicator',
+    'val.message': 'Message',
+    'val.clean': 'No validation issues',
+    'val.cleanDetail': 'All N-indicator values are present and in range, and every Q-indicator has a reviewer score within the canonical 0/4/7/9 scale.',
+    'val.summary': '{errors} error(s), {warnings} warning(s), {info} info note(s).',
+    'swot.strengths': 'Strengths',
+    'swot.weaknesses': 'Weaknesses',
+    'swot.opportunities': 'Opportunities',
+    'swot.threats': 'Threats',
+    'scope.title': 'Implementation scope',
+    'scope.now.title': 'Implemented',
+    'scope.now.body': '10 NEAA standards × 11 criteria × 43 Q-indicators × 47 N-indicators, weighted scoring per official Form-DP-10, DOCX + XLSX export, NACID institution registry, per-Q narrative, MCP protocol.',
+    'scope.arch.title': 'Architecture',
+    'scope.arch.body': 'FastAPI · SQLite · Ollama (optional) · MCP server · official Form-DP-10 template.',
+    'scope.dataset.title': 'Per-project data',
+    'scope.dataset.body': 'Upload primary data, standards, Q-scores, or evidence to override the bundled values.',
+  },
+  bg: {
+    'topbar.sub': 'НАОА Образец 1 — генерира DOCX и попълва Form-DP-10 XLSX',
+    'topbar.tag.docx': 'DOCX',
+    'topbar.tag.xlsx': 'XLSX',
+    'config.title': 'Конфигурация на проекта',
+    'config.programme': 'Име на програмата',
+    'config.programme.placeholder': 'напр. Съвременни философски учения',
+    'config.institution': 'Институция (НАЦИД регистър)',
+    'config.field': 'Професионално направление',
+    'config.field.placeholder': 'напр. 2.3 Философия',
+    'config.period': 'Период',
+    'config.period.placeholder': 'напр. 2018–2023',
+    'config.language': 'Език на доклада',
+    'config.language.en': 'Английски',
+    'config.language.bg': 'Български',
+    'config.model': 'Модел на ИИ',
+    'config.model.default': 'Сървърен по подразбиране',
+    'config.model.hint': 'Показват се само моделите, инсталирани в Ollama. Прилага се, когато генерирането с ИИ е включено; иначе докладът използва детерминистични шаблони.',
+    'config.runBtn': 'Генериране на доклад',
+    'config.resetBtn': 'Изчистване',
+    'dataset.title': 'Персонализиран набор от данни',
+    'dataset.primary': 'JSON с първични данни',
+    'dataset.standards': 'JSON със стандарти',
+    'dataset.qscores': 'JSON с Q-оценки',
+    'dataset.evidence': 'Бележки за доказателствата',
+    'dataset.hint': 'Оставете полетата празни за да използвате вградения набор.',
+    'dataset.openBuilder': '🧮 Създаване на данни чрез формуляр →',
+    'dataset.builderActive': 'Използват се данни от конструктора.',
+    'dataset.clearBuilder': 'Изчистване',
+    'dataset.status.default': 'Използва се вграденият набор от данни.',
+    'dataset.status.custom': 'Зареден персонализиран набор за: {parts}.',
+    'dataset.part.primary': 'първични данни',
+    'dataset.part.standards': 'стандарти',
+    'dataset.part.qscores': 'Q-оценки',
+    'dataset.part.evidence': 'доказателства',
+    'status.ready': 'Готово.',
+    'status.running': 'Изпълнява се конвейерът...',
+    'status.queued': 'Опашка (задание {jobId}); изчаква се изпълнение...',
+    'status.runningJob': 'Задание {status} · изминали {elapsed} сек',
+    'progress.stepCount': 'стъпка {idx}/{total}',
+    'progress.elapsed': 'изминали {elapsed} сек',
+    'status.completed': 'Завършено в {time}',
+    'status.error': 'Грешка: {message}',
+    'history.title': 'Последни стартирания',
+    'history.empty': 'Все още няма стартирания.',
+    'history.run': 'Стартиране',
+    'pipeline.title': 'Изпълнение на конвейера',
+    'pipeline.download': 'Изтегляне на DOCX',
+    'pipeline.xlsx': 'Изтегляне на XLSX',
+    'tab.overview': 'Преглед',
+    'tab.data': 'Първични данни',
+    'tab.report': 'Раздели на доклада',
+    'tab.swot': 'SWOT',
+    'tab.plan': 'План за подобрение',
+    'tab.insights': 'AI анализ',
+    'tab.validation': 'Валидация',
+    'suggestion.aiSuggests': 'AI оценител предлага',
+    'suggestion.match': 'съвпада',
+    'suggestion.softer': 'по-ниско — преглед',
+    'suggestion.stricter': 'по-високо',
+    'suggestion.na': 'без предложение',
+    'insights.clean': 'Няма установени проблеми',
+    'insights.cleanDetail': 'AI оценителят не намери несъответствия, празнини в доказателствата или междусекторни проблеми.',
+    'table.ref': '№',
+    'table.description': 'Описание',
+    'table.value': 'Стойност',
+    'table.indicator': 'Показател',
+    'table.source': 'Източник',
+    'metric.staff': 'Хабилитирани преподаватели',
+    'metric.doctoral': 'Активни докторанти',
+    'metric.publications': 'Средно WoS/Scopus / год.',
+    'metric.employability': 'Реализация %',
+    'metric.score': 'Програмна оценка',
+    'section.standard': 'Стандарт',
+    'section.criterion': 'Критерий',
+    'section.coefficient': 'Коефициент',
+    'section.standardScore': 'Оценка по стандарта',
+    'section.criterionScore': 'Оценка по критерия',
+    'section.qscore': 'Оценка',
+    'section.justification': 'Обосновка',
+    'section.indicatorAnalysis': 'Свързани N-показатели',
+    'plan.id': '№',
+    'plan.std': 'Ст.',
+    'plan.criterion': 'Крит.',
+    'plan.q': 'Q-код',
+    'plan.priority': 'Приоритет',
+    'plan.issue': 'Проблем',
+    'plan.action': 'Действие',
+    'plan.owner': 'Отговорник',
+    'plan.deadline': 'Срок',
+    'plan.kpi': 'KPI',
+    'val.severity': 'Тежест',
+    'val.indicator': 'Показател',
+    'val.message': 'Съобщение',
+    'val.clean': 'Няма установени проблеми',
+    'val.cleanDetail': 'Всички N-показатели имат стойности в допустимия диапазон, а всяка Q-оценка е в каноничната скала 0/4/7/9.',
+    'val.summary': '{errors} грешка(и), {warnings} предупреждение(я), {info} информационна(и) бележка(и).',
+    'swot.strengths': 'Силни страни',
+    'swot.weaknesses': 'Слаби страни',
+    'swot.opportunities': 'Възможности',
+    'swot.threats': 'Заплахи',
+    'scope.title': 'Обхват на реализацията',
+    'scope.now.title': 'Реализирано',
+    'scope.now.body': '10 стандарта × 11 критерия × 43 Q-показателя × 47 N-показателя, претеглено оценяване по официалния Form-DP-10, експорт на DOCX и XLSX, регистър на ВУ от НАЦИД, наратив по Q-показатели, MCP протокол.',
+    'scope.arch.title': 'Архитектура',
+    'scope.arch.body': 'FastAPI · SQLite · Ollama (по избор) · MCP сървър · официален шаблон Form-DP-10.',
+    'scope.dataset.title': 'Данни за проекта',
+    'scope.dataset.body': 'Качете първични данни, стандарти, Q-оценки или доказателства, за да заместите вградените стойности.',
+  },
+};
+
+let UI_LANG = localStorage.getItem('sarUiLang') || 'en';
+let lastResult = null;
+let INSTITUTIONS = [];
+// Dataset handed over from the /builder page via localStorage (key 'sarBuilderDataset').
+let builtDataset = {};
+
+function tr(key, vars){
+  let s = (I18N[UI_LANG] && I18N[UI_LANG][key]) || (I18N.en[key]) || key;
+  if(vars){ Object.keys(vars).forEach(k => { s = s.replace(new RegExp('\\{'+k+'\\}', 'g'), vars[k]); }); }
+  return s;
+}
+
+function applyStaticTranslations(){
+  document.documentElement.lang = UI_LANG === 'bg' ? 'bg' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    el.textContent = tr(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    el.setAttribute('placeholder', tr(el.getAttribute('data-i18n-placeholder')));
+  });
+  document.getElementById('uiLangEn').classList.toggle('active', UI_LANG === 'en');
+  document.getElementById('uiLangBg').classList.toggle('active', UI_LANG === 'bg');
+  renderInstitutions();
+  renderModels();
+  updateDatasetStatus();
+  loadRuns();
+  if(lastResult) render(lastResult);
+}
+
+const tabs = document.querySelectorAll('.tab');
+const primaryFile = document.getElementById('primaryFile');
+const qScoresFile = document.getElementById('qScoresFile');
+const evidenceFile = document.getElementById('evidenceFile');
+
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  ['overview','data','report','swot','plan','insights','validation'].forEach(name => document.getElementById(`tab-${name}`).classList.add('hidden'));
+  document.getElementById(`tab-${tab.dataset.tab}`).classList.remove('hidden');
+}));
+
+function resetView(){
+  // Stop any in-flight poll so a stale 'running' response doesn't clobber the new run's state.
+  if (_activePoll) { clearInterval(_activePoll); _activePoll = null; }
+  _activeJobId = null;
+  _jobDone = false;
+  document.getElementById('steps').innerHTML='';
+  document.getElementById('metrics').innerHTML='';
+  document.getElementById('dataBody').innerHTML='';
+  document.getElementById('tab-report').innerHTML='';
+  document.getElementById('tab-swot').innerHTML='';
+  document.getElementById('tab-plan').innerHTML='';
+  document.getElementById('tab-insights').innerHTML='';
+  document.getElementById('tab-validation').innerHTML='';
+  document.getElementById('downloadLink').classList.add('hidden');
+  document.getElementById('xlsxLink').classList.add('hidden');
+  // Reset the progress shell back to 0% and re-hide it for the next run.
+  document.getElementById('progressBar').style.width = '0%';
+  hideProgress();
+  document.getElementById('statusText').textContent = tr('status.ready');
+  lastResult = null;
+}
+
+function updateDatasetStatus(){
+  const parts = [];
+  if(primaryFile.files[0] || builtDataset.primary_data) parts.push(tr('dataset.part.primary'));
+  if(qScoresFile.files[0] || builtDataset.q_scores) parts.push(tr('dataset.part.qscores'));
+  if(evidenceFile.files[0] || builtDataset.evidence_text) parts.push(tr('dataset.part.evidence'));
+  const el = document.getElementById('datasetStatus');
+  if(parts.length){
+    el.textContent = tr('dataset.status.custom', {parts: parts.join(', ')});
+    el.className = 'muted ok';
+  } else {
+    el.textContent = tr('dataset.status.default');
+    el.className = 'muted';
+  }
+}
+[primaryFile, qScoresFile, evidenceFile].forEach(input => input.addEventListener('change', updateDatasetStatus));
+
+async function loadInstitutions(){
+  try {
+    const res = await fetch('/api/institutions');
+    INSTITUTIONS = await res.json();
+    renderInstitutions();
+  } catch (e) { /* best-effort */ }
+}
+
+function renderInstitutions(){
+  const sel = document.getElementById('institution_id');
+  if (!sel || !INSTITUTIONS.length) return;
+  const prevValue = sel.value;
+  const placeholder = UI_LANG === 'bg' ? '— изберете —' : '— select —';
+  sel.innerHTML = `<option value="">${placeholder}</option>` +
+    INSTITUTIONS.map(i => {
+      const name = (UI_LANG === 'en' && i.name_en) ? i.name_en : i.name;
+      const abbr = (UI_LANG === 'en' && i.abbreviation_en) ? i.abbreviation_en : i.abbreviation;
+      return `<option value="${i.id_vu}">${name}${abbr ? ' ('+abbr+')' : ''}</option>`;
+    }).join('');
+  if (prevValue) sel.value = prevValue;
+}
+
+let MODELS = [];
+let MODELS_DEFAULT = '';
+async function loadModels(){
+  try {
+    const res = await fetch('/api/models');
+    const data = await res.json();
+    MODELS = data.models || [];
+    MODELS_DEFAULT = data.default || '';
+    renderModels();
+  } catch (e) { /* best-effort; keep the default-only option */ }
+}
+function renderModels(){
+  const sel = document.getElementById('model');
+  if (!sel) return;
+  const prev = sel.value;
+  const defLabel = tr('config.model.default') + (MODELS_DEFAULT ? ` (${MODELS_DEFAULT})` : '');
+  sel.innerHTML = `<option value="">${defLabel}</option>` +
+    MODELS.map(m => `<option value="${m}"${m===prev?' selected':''}>${m}</option>`).join('');
+  if (prev) sel.value = prev;
+}
+
+async function readJson(file){ return file ? JSON.parse(await file.text()) : null; }
+async function readText(file){ return file ? await file.text() : null; }
+
+// FastAPI returns errors as {detail: ...}. For validation (422) `detail` is an
+// array of {loc, msg, type}; for HTTPException it is a plain string. Render both
+// as readable text instead of coercing an object array to "[object Object]".
+function formatError(detail){
+  if(detail == null) return 'Failed';
+  if(typeof detail === 'string') return detail;
+  if(Array.isArray(detail)) return detail.map(e => {
+    if(typeof e === 'string') return e;
+    const loc = Array.isArray(e.loc) ? e.loc.filter(p => p !== 'body').join('.') : '';
+    return (loc ? loc + ': ' : '') + (e.msg || JSON.stringify(e));
+  }).join('; ');
+  if(typeof detail === 'object') return detail.msg || JSON.stringify(detail);
+  return String(detail);
+}
+
+async function buildDataset(){
+  const dataset = {};
+  // Data prepared on the /builder page (handed over via localStorage) is the
+  // base; an explicitly uploaded file for the same slot overrides it below.
+  if(builtDataset.primary_data) dataset.primary_data = builtDataset.primary_data;
+  if(builtDataset.q_scores) dataset.q_scores = builtDataset.q_scores;
+  if(builtDataset.evidence_text) dataset.evidence_text = builtDataset.evidence_text;
+  if(primaryFile.files[0]) dataset.primary_data = await readJson(primaryFile.files[0]);
+  if(qScoresFile.files[0]) dataset.q_scores = await readJson(qScoresFile.files[0]);
+  if(evidenceFile.files[0]) dataset.evidence_text = await readText(evidenceFile.files[0]);
+  return Object.keys(dataset).length ? dataset : null;
+}
+
+// Pick up a dataset prepared on the /builder page. Stored in localStorage so it
+// survives the cross-page navigation back to this report generator.
+function loadBuilderDataset(){
+  const active = document.getElementById('builderActive');
+  try {
+    const raw = localStorage.getItem('sarBuilderDataset');
+    if(!raw){ builtDataset = {}; if(active) active.classList.add('hidden'); updateDatasetStatus(); return; }
+    const d = JSON.parse(raw);
+    builtDataset = {};
+    if(Array.isArray(d.primary_data)) builtDataset.primary_data = d.primary_data;
+    if(d.q_scores && typeof d.q_scores === 'object') builtDataset.q_scores = d.q_scores;
+    if(typeof d.evidence_text === 'string' && d.evidence_text) builtDataset.evidence_text = d.evidence_text;
+    if(active) active.classList.toggle('hidden', !(builtDataset.primary_data || builtDataset.q_scores || builtDataset.evidence_text));
+  } catch(e){ builtDataset = {}; if(active) active.classList.add('hidden'); }
+  updateDatasetStatus();
+}
+
+const SWOT_KEY = {strengths:'swot.strengths', weaknesses:'swot.weaknesses', opportunities:'swot.opportunities', threats:'swot.threats'};
+
+function scoreClass(s){ return s >= 7 ? 'good' : (s >= 4 ? 'mid' : 'bad'); }
+
+function render(result){
+  lastResult = result;
+  document.getElementById('statusText').textContent = tr('status.completed', {time: new Date(result.generated_at).toLocaleString()});
+  document.getElementById('steps').innerHTML = result.steps.map(step => {
+    const name = step.name_key ? (I18N[UI_LANG]?.[step.name_key] || step.name || step.name_key) : (step.name || '');
+    return `<div class="item"><h4>${name}</h4><p>${step.detail}</p></div>`;
+  }).join('');
+  const metrics = [
+    [tr('metric.staff'), result.metrics.habilitated_staff],
+    [tr('metric.doctoral'), result.metrics.active_doctoral_students],
+    [tr('metric.publications'), result.metrics.avg_publications],
+    [tr('metric.employability'), result.metrics.employability_outcomes],
+    [tr('metric.score'), (result.metrics.programme_score ?? result.metrics.weighted_quality_score) + '/10']
+  ];
+  document.getElementById('metrics').innerHTML = metrics.map(([label,value]) =>
+    `<div class="metric"><div class="val">${value}</div><div class="lbl">${label}</div></div>`).join('');
+  document.getElementById('dataBody').innerHTML = result.rows.map(row =>
+    `<tr><td>${row.ref ?? ''}</td><td>${row.description ?? ''}</td><td>${row.display_value ?? ''}</td><td>${row.indicator ?? ''}</td><td>${row.source ?? ''}</td></tr>`).join('');
+
+  // Per-Q nested report rendering
+  document.getElementById('tab-report').innerHTML = result.sections.map(section => {
+    const criteria = (section.criteria || []).map(crit => {
+      const qBlocks = (crit.q_blocks || []).map(q => {
+        const sc = scoreClass(q.q_score);
+        const indicators = (q.indicator_codes || []).length
+          ? `<p class="muted">${tr('section.indicatorAnalysis')}: ${q.indicator_codes.join(', ')}</p>`
+          : '';
+        const justif = q.justification
+          ? `<p class="muted"><strong>${tr('section.justification')}:</strong> ${q.justification}</p>`
+          : '';
+        const sug = q.score_suggestion || {};
+        let suggestion = '';
+        if (sug.suggested_score !== null && sug.suggested_score !== undefined) {
+          const agreeClass = sug.agreement === 'match' ? 'ok' : (sug.agreement === 'softer' ? 'warn' : 'mid');
+          const agreeLabel = tr('suggestion.' + (sug.agreement || 'na'));
+          suggestion = `<div class="suggestion ${agreeClass}">
+            <strong>${tr('suggestion.aiSuggests')}:</strong> ${sug.suggested_score}/10 (${agreeLabel})
+            <span class="muted"> — ${sug.reasoning || ''}</span>
+          </div>`;
+        }
+        return `<div class="qblock">
+          <div class="qhead">
+            <div><span class="qcode">${q.q_code}</span> — ${q.q_description}</div>
+            <div class="qscore ${sc}">${q.q_score}/10 · ${q.compliance_band || ''}</div>
+          </div>
+          <p>${q.narrative}</p>
+          ${justif}
+          ${suggestion}
+          ${indicators}
+        </div>`;
+      }).join('');
+      return `<div class="crit">
+        <h4>${tr('section.criterion')} ${crit.criterion} · ${tr('section.criterionScore')} ${crit.criterion_score}/10 (${tr('section.coefficient')} ${crit.coefficient ?? '—'})</h4>
+        <p class="muted">${crit.description || ''}</p>
+        ${qBlocks}
+      </div>`;
+    }).join('');
+    return `<div class="section">
+      <h3>${tr('section.standard')} ${section.standard}. ${section.title}</h3>
+      <p><strong>${tr('section.standardScore')}:</strong> ${section.standard_score}/10 · <strong>${tr('section.coefficient')}:</strong> ${section.coefficient_sum}</p>
+      ${criteria}
+    </div>`;
+  }).join('');
+
+  document.getElementById('tab-swot').innerHTML = Object.entries(result.swot).map(([key,values]) =>
+    `<div class="section"><h4>${tr(SWOT_KEY[key] || key)}</h4><ul>${values.map(v=>`<li>${v}</li>`).join('')}</ul></div>`).join('');
+
+  // Action plan table
+  const planRows = (result.action_plan || []).map(a => `<tr>
+    <td>${a.id}</td><td>${a.standard}</td><td>${a.criterion || ''}</td><td>${a.q_code || ''}</td>
+    <td>${a.priority}</td><td>${a.issue}</td><td>${a.action}</td>
+    <td>${a.owner}</td><td>${a.deadline}</td><td>${a.kpi}</td>
+  </tr>`).join('');
+  document.getElementById('tab-plan').innerHTML = `<table>
+    <thead><tr>
+      <th>${tr('plan.id')}</th><th>${tr('plan.std')}</th><th>${tr('plan.criterion')}</th><th>${tr('plan.q')}</th>
+      <th>${tr('plan.priority')}</th><th>${tr('plan.issue')}</th><th>${tr('plan.action')}</th>
+      <th>${tr('plan.owner')}</th><th>${tr('plan.deadline')}</th><th>${tr('plan.kpi')}</th>
+    </tr></thead><tbody>${planRows}</tbody></table>`;
+
+  // Insights
+  const insights = result.insights || [];
+  if (insights.length === 0) {
+    document.getElementById('tab-insights').innerHTML =
+      `<div class="section"><h4 class="ok">${tr('insights.clean')}</h4><p class="muted">${tr('insights.cleanDetail')}</p></div>`;
+  } else {
+    document.getElementById('tab-insights').innerHTML = insights.map(i => {
+      const sevCls = i.severity === 'critical' ? 'err' : (i.severity === 'warning' ? 'warn' : 'muted');
+      const codes = (i.related_codes || []).length
+        ? `<p class="muted">${i.related_codes.join(', ')}</p>` : '';
+      return `<div class="section">
+        <h4 class="${sevCls}">[${(i.category_label || i.category || '').toUpperCase()}] ${i.title}</h4>
+        <p>${i.detail}</p>
+        ${codes}
+      </div>`;
+    }).join('');
+  }
+
+  // Validation
+  const issues = result.validation_issues || [];
+  if (issues.length === 0) {
+    document.getElementById('tab-validation').innerHTML =
+      `<div class="section"><h4 class="ok">${tr('val.clean')}</h4><p class="muted">${tr('val.cleanDetail')}</p></div>`;
+  } else {
+    const valRows = issues.map(v => {
+      const cls = v.severity === 'error' ? 'err' : (v.severity === 'warning' ? 'warn' : 'muted');
+      return `<tr><td class="${cls}">${v.severity}</td><td>${v.indicator || ''}</td><td>${v.message}</td></tr>`;
+    }).join('');
+    const counts = issues.reduce((acc, v) => { acc[v.severity] = (acc[v.severity] || 0) + 1; return acc; }, {});
+    const summary = tr('val.summary', {errors: counts.error || 0, warnings: counts.warning || 0, info: counts.info || 0});
+    document.getElementById('tab-validation').innerHTML = `<p class="muted">${summary}</p><table>
+      <thead><tr><th>${tr('val.severity')}</th><th>${tr('val.indicator')}</th><th>${tr('val.message')}</th></tr></thead>
+      <tbody>${valRows}</tbody></table>`;
+  }
+
+  // Download links
+  const doc = document.getElementById('downloadLink'); doc.href = result.report_url; doc.classList.remove('hidden');
+  if (result.xlsx_url) {
+    const xl = document.getElementById('xlsxLink'); xl.href = result.xlsx_url; xl.classList.remove('hidden');
+  }
+}
+
+function localiseInstitutionName(stored){
+  // The DB stores the Bulgarian name (canonical NACID-registry value).
+  // For UI display we look it up in the institution registry and swap to
+  // the English name when the UI is in English.
+  if (!stored || UI_LANG !== 'en') return stored;
+  const match = INSTITUTIONS.find(i => i.name === stored);
+  return (match && match.name_en) ? match.name_en : stored;
+}
+
+async function loadRuns(){
+  try {
+    const res = await fetch('/api/runs');
+    const runs = await res.json();
+    document.getElementById('runHistory').innerHTML = runs.slice(0,8).map(r =>
+      `<div class="item"><h4>${r.programme_name}</h4><p>${localiseInstitutionName(r.institution)}</p><p class="muted">${tr('history.run')} ${r.id} · ${new Date(r.generated_at).toLocaleString()}</p></div>`).join('')
+      || `<p class="muted">${tr('history.empty')}</p>`;
+  } catch (e) { /* ignore */ }
+}
+
+let _activePoll = null;
+let _activeJobId = null;   // currently-tracked job; older fetches with a different id are dropped
+let _jobDone = false;      // race guard: once a job finishes, stale 'running' polls are ignored
+
+function showProgress() {
+  document.getElementById('progressShell').classList.remove('hidden');
+  // Render the full 14-step checklist immediately, all pending, so the user
+  // sees every step from the start rather than a blank panel.
+  renderStepChecklist(0, '');
+  document.getElementById('progressBar').style.width = '0%';
+}
+function hideProgress() {
+  document.getElementById('progressShell').classList.add('hidden');
+}
+let _lastProgressEvt = null;   // remember the most recent pipeline milestone
+
+// The 14 pipeline steps in order. Each key resolves to a label in I18N.
+// Showing the whole list as a checklist means no step ever looks "skipped":
+// the fast steps simply get checked off in a batch when the next poll lands.
+const STEP_ORDER = [
+  'step_init', 'step_collect', 'step_validate', 'step_calculate',
+  'step_time_series', 'step_employment', 'step_evidence', 'step_score_suggest',
+  'step_narrative', 'step_swot', 'step_action_plan', 'step_insights',
+  'step_assemble', 'step_xlsx',
+];
+
+function renderStepChecklist(currentIndex, detail) {
+  // currentIndex is 1-based. Steps before it are done, the one at it is
+  // running, the rest are pending. currentIndex > 14 marks everything done.
+  const list = document.getElementById('progressList');
+  if (!list) return;
+  list.innerHTML = STEP_ORDER.map((key, i) => {
+    const n = i + 1;
+    let cls, ico;
+    if (n < currentIndex)      { cls = 'done';    ico = '✓'; }   // ✓
+    else if (n === currentIndex){ cls = 'running'; ico = '▶'; }  // ▶
+    else                        { cls = 'pending'; ico = '○'; } // ○
+    const label = (I18N[UI_LANG] && I18N[UI_LANG][key]) || key;
+    const det = (n === currentIndex && detail)
+      ? ` <span class="detail">— ${detail}</span>` : '';
+    return `<div class="progress-item ${cls}"><span class="ico">${ico}</span><span>${label}${det}</span></div>`;
+  }).join('');
+}
+
+function updateProgressEvent(evt) {
+  // Called when a NEW pipeline milestone arrives. Updates the checklist and
+  // the bar fill — capped at 92% while running, since a step emitting means
+  // it STARTED, not finished.
+  _lastProgressEvt = evt;
+  const total = evt.total_steps || 14;
+  const idx = Math.max(0, Math.min(total, evt.step_index || 0));
+  const pct = Math.min(92, Math.round((idx / total) * 92));
+  renderStepChecklist(idx, evt.detail || '');
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressStepCount').textContent =
+    tr('progress.stepCount', {idx, total});
+}
+
+function updateProgressElapsed(elapsedSec) {
+  // Called on EVERY poll so the elapsed counter keeps ticking even when no
+  // new milestone has arrived (e.g. during the long export steps).
+  document.getElementById('progressElapsed').textContent =
+    tr('progress.elapsed', {elapsed: elapsedSec});
+}
+
+function completeProgress() {
+  // Mark every step done and fill the bar — only when the job is genuinely done.
+  const total = (_lastProgressEvt && _lastProgressEvt.total_steps) || 14;
+  renderStepChecklist(total + 1, '');
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('progressStepCount').textContent =
+    tr('progress.stepCount', {idx: total, total});
+}
+
+async function pollJob(jobId){
+  if (_activePoll) clearInterval(_activePoll);
+  _activeJobId = jobId;
+  _jobDone = false;
+  const started = Date.now();
+  showProgress();
+  _activePoll = setInterval(async () => {
+    // Race guard: bail if we've moved on to a newer job or this one already finished.
+    if (jobId !== _activeJobId || _jobDone) return;
+    try {
+      const r = await fetch(`/api/jobs/${jobId}`);
+      if (!r.ok) throw new Error('Job not found');
+      const j = await r.json();
+      // Re-check the guards after the await — they may have flipped while fetching.
+      if (jobId !== _activeJobId || _jobDone) return;
+      const elapsed = Math.round((Date.now() - started) / 1000);
+
+      // The elapsed counter ticks on every poll regardless of milestones.
+      updateProgressElapsed(elapsed);
+
+      // The step label / bar fill only move when a new milestone arrives.
+      let evt = null;
+      if (j.progress) {
+        try { evt = JSON.parse(j.progress); } catch (_) { evt = null; }
+      }
+      if (evt) updateProgressEvent(evt);
+
+      if (j.status === 'running' || j.status === 'pending') {
+        document.getElementById('statusText').textContent =
+          tr('status.runningJob', {status: j.status, elapsed});
+      } else if (j.status === 'completed') {
+        _jobDone = true;
+        clearInterval(_activePoll); _activePoll = null;
+        if (j.result) {
+          completeProgress();   // only now does the bar reach 100%
+          setTimeout(hideProgress, 900);
+          render(j.result);     // sets statusText to "Completed at ..."
+          loadRuns();
+        } else {
+          hideProgress();
+          document.getElementById('statusText').textContent =
+            tr('status.error', {message: 'Job completed but no result payload.'});
+        }
+      } else if (j.status === 'failed') {
+        _jobDone = true;
+        clearInterval(_activePoll); _activePoll = null;
+        hideProgress();
+        document.getElementById('statusText').textContent =
+          tr('status.error', {message: (j.error || 'unknown').split('\n')[0]});
+      }
+    } catch (err) {
+      if (jobId !== _activeJobId || _jobDone) return;
+      _jobDone = true;
+      clearInterval(_activePoll); _activePoll = null;
+      hideProgress();
+      document.getElementById('statusText').textContent =
+        tr('status.error', {message: err.message});
+    }
+  }, 800);  // poll fast enough to catch the brief non-LLM steps
+}
+
+document.getElementById('runBtn').addEventListener('click', async ()=>{
+  resetView();
+  document.getElementById('statusText').textContent = tr('status.running');
+  try {
+    const dataset = await buildDataset();
+    const instSel = document.getElementById('institution_id');
+    const inst = INSTITUTIONS.find(i => String(i.id_vu) === instSel.value);
+    // Submit the Bulgarian institution name to the backend regardless of UI language:
+    // that is the official NACID-registry value, used in the SAR submission.
+    const payload = {
+      programme_name: document.getElementById('programme_name').value,
+      institution: inst ? inst.name : '',
+      institution_id_vu: inst ? inst.id_vu : null,
+      field_code: document.getElementById('field_code').value,
+      period: document.getElementById('period').value,
+      language: document.getElementById('language').value,
+      model: document.getElementById('model').value || null,
+      dataset
+    };
+    const response = await fetch('/api/run', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    const result = await response.json();
+    if(!response.ok){ throw new Error(formatError(result.detail)); }
+    // Two response shapes: async (returns {job_id, status:"queued"}) or sync (returns full payload).
+    if (result.job_id && result.status === 'queued') {
+      document.getElementById('statusText').textContent = tr('status.queued', {jobId: result.job_id});
+      pollJob(result.job_id);
+    } else {
+      render(result);
+      loadRuns();
+    }
+  } catch (error) {
+    document.getElementById('statusText').textContent = tr('status.error', {message: error.message});
+  }
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  resetView();
+  primaryFile.value=''; qScoresFile.value=''; evidenceFile.value='';
+  updateDatasetStatus();
+});
+
+function setUiLanguage(lang){
+  UI_LANG = (lang === 'bg') ? 'bg' : 'en';
+  localStorage.setItem('sarUiLang', UI_LANG);
+  document.getElementById('language').value = UI_LANG;
+  applyStaticTranslations();
+}
+document.getElementById('uiLangEn').addEventListener('click', () => setUiLanguage('en'));
+document.getElementById('uiLangBg').addEventListener('click', () => setUiLanguage('bg'));
+
+// Clear the builder-provided dataset (the "Clear" link next to the status).
+document.getElementById('clearBuilderData').addEventListener('click', (e) => {
+  e.preventDefault();
+  localStorage.removeItem('sarBuilderDataset');
+  builtDataset = {};
+  document.getElementById('builderActive').classList.add('hidden');
+  updateDatasetStatus();
+});
+// If the builder is open in another tab and saves data, sync immediately.
+window.addEventListener('storage', (e) => { if(e.key === 'sarBuilderDataset') loadBuilderDataset(); });
+
+document.getElementById('language').value = UI_LANG;
+loadInstitutions();
+loadModels();
+applyStaticTranslations();
+loadBuilderDataset();
+</script>
+</body>
+</html>

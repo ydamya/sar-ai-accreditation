@@ -1,0 +1,45 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- Virtual environment ---
+.venv/
+venv/
+env/
+
+# --- Databases (regenerated on startup / per run) ---
+*.db
+*.db-shm
+*.db-wal
+sar_system.db
+sar_system.db.pre-refactor
+evidence_vectors.db
+
+# --- Generated artefacts (produced per run) ---
+generated/
+llm_cache/
+remote_cache/
+
+# --- Legacy data snapshot (kept locally as a backup, not version-controlled) ---
+data/_legacy_snapshot/
+
+# --- Node (only present if the docx-generation scripts were run here) ---
+node_modules/
+package-lock.json
+
+# --- Editor / OS noise ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+
+# --- Scratch / inspection files ---
+_inspect*.py
+_build*.js
+_*_out*.txt
+_pdf_slice.txt
+_debug.txt

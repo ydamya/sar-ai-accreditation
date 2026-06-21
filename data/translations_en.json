@@ -1,0 +1,158 @@
+{
+  "_note": "English translations for the official NEAA Bulgarian text in standards.json, primary_data.json, and bundled q_scores.json. These are functional translations for internal/peer-review use — they are NOT official NEAA English wordings. For submission to NEAA, always use language='bg'.",
+
+  "criteria": {
+    "1.1": "QUALITY MANAGEMENT OF EDUCATION: The institution has a publicly published policy with official status and accountability for ensuring the quality of doctoral programme (DP) education.",
+    "2.1": "STRUCTURE, ORGANISATION AND CONTENT OF CURRICULA AND PROGRAMMES: The institution builds and applies procedures for the design, approval, monitoring, and updating of doctoral programmes with the participation of highly qualified academics, employers, and other stakeholders.",
+    "3.1": "TEACHING METHODS AND ASSESSMENT OF DOCTORAL CANDIDATES' ACHIEVEMENTS: A system of rules and activities exists to stimulate the motivation and active participation of doctoral candidates in their training, research, and preparation of their dissertation.",
+    "4.1": "Structures are in place and internal regulations (rules, ordinances, instructions) have been developed for the operation of the system — from doctoral admission through to and after professional placement.",
+    "5.1": "PROFILE AND QUALIFICATION OF THE TEACHING STAFF.",
+    "5.2": "RESEARCH AND CREATIVE ACTIVITY OF THE ACADEMIC STAFF AND PARTICIPATION OF DOCTORAL CANDIDATES IN IT.",
+    "6.1": "MATERIAL, TECHNICAL AND INFORMATION RESOURCES FOR TEACHING: The institution provides financing and develops the material, technical, and information base required for teaching, research, creative, and sport activities.",
+    "7.1": "The institution has established an organisation for managing information related to the training and placement of doctoral candidates.",
+    "8.1": "The institution publishes information about admission to the doctoral programme and its associated activities.",
+    "9.1": "Regular monitoring and updating of the doctoral programme.",
+    "10.1": "The institution conducts planned self-assessment activities, has documented procedures for involving stakeholders, and uses results from external evaluations to improve the doctoral programme."
+  },
+
+  "q_indicators": {
+    "Q1.1.1": "The institution organises DP training in accordance with its mission, goals, tasks, societal needs, and current legislation.",
+    "Q1.1.2": "All DP training activity is subordinated to the institutional quality assurance system, without neglecting the specifics of the DP.",
+    "Q1.1.3": "The institution builds and applies a policy for linking research and DP training within national and international contexts.",
+    "Q1.1.4": "Rules of an ethical code are applied to ensure academic integrity, guaranteeing the academic freedoms stipulated in the Higher Education Act and intolerance towards any form of discrimination.",
+    "Q1.1.5": "Rules have been adopted and published, and procedures have been implemented, for preventing and sanctioning exam fraud and plagiarism.",
+
+    "Q2.1.1": "The DP has been developed in accordance with standards aligned with contemporary scientific achievements, has clearly expressed expected outcomes, and is distinguished by its specificity.",
+    "Q2.1.2": "The disciplines included in the curriculum correspond to the qualification characteristic and the defined goals of the DP.",
+    "Q2.1.3": "Comparability of the DP with programmes of other universities/research organisations in Bulgaria, the EU, and outside the EU enables doctoral candidate mobility.",
+    "Q2.1.4": "A credit system measurable with Ordinance No. 21 of 30.09.2004 on the application of a credit accumulation and transfer system in higher education is applied in the DP.",
+    "Q2.1.5": "Continuity between master-level programmes and the DP track is formalised and supported.",
+
+    "Q3.1.1": "Doctoral candidate training is delivered through innovative educational forms and methods, using the scientific achievements of the DP.",
+    "Q3.1.2": "Doctoral candidates participate in drafting their individual study plan.",
+    "Q3.1.3": "The work of academic supervisors (consultants) is regulated by the institution's normative base.",
+    "Q3.1.4": "The institution operates forms of support for the research activity of doctoral candidates.",
+    "Q3.1.5": "Rules exist and a committee functions for considering complaints from doctoral candidates.",
+    "Q3.1.6": "Modern admission criteria for doctoral candidates are in place and reviewed each cycle.",
+    "Q3.1.7": "Quality and effectiveness of administrative service are assessed via regular surveys.",
+
+    "Q4.1.1": "The institution ensures procedures and practice for the consistent application of pre-determined and published regulations covering all stages of the doctoral candidate's 'lifecycle'.",
+    "Q4.1.2": "The institution conducts training in a joint DP with another university/research organisation in the country and/or abroad (Joint Degree).",
+    "Q4.1.3": "Opportunities for doctoral candidate mobility are provided, including periods of study at other universities/research organisations and participation in academic forums abroad (summer schools, seminars, congresses, etc., lasting 5 or more working days).",
+    "Q4.1.4": "Opportunities for research and creative activity by doctoral candidates are provided and realised (including defence of the dissertation work).",
+    "Q4.1.5": "Rules have been created and opportunities provided for including doctoral candidates in the execution of research projects.",
+
+    "Q5.1.1": "The academic supervision of doctoral candidates is carried out by teachers with the necessary profile and qualifications in the area of the DP.",
+    "Q5.1.2": "The institution has clear criteria for cases in which it is appropriate to appoint two academic supervisors for a doctoral candidate.",
+    "Q5.1.3": "The primary unit training doctoral candidates has established good practices and successful track record in the area of the DP.",
+
+    "Q5.2.1": "Teachers in the DP carry out research / creative activity.",
+    "Q5.2.2": "The academic staff of the training unit maintains high activity in expert and consultancy work.",
+    "Q5.2.3": "Doctoral candidates are co-authors on the majority of WoS-indexed research outputs of the unit.",
+
+    "Q6.1.1": "Laboratory, atelier, and other DP-specific training spaces with specialised equipment are provided in proportion to the number of doctoral candidates.",
+    "Q6.1.2": "Lecture halls and seminar rooms equipped for the purposes of DP training are available in adequate ratio.",
+    "Q6.1.3": "Specialised software licences and IT tools required for the programme are available to doctoral candidates and staff.",
+    "Q6.1.4a": "New monograph and reference titles are systematically acquired and made available through the university library system.",
+    "Q6.1.4b": "Information about library resources, training materials, and research databases is published and accessible to doctoral candidates.",
+    "Q6.1.5": "Paid subscriptions to full-text electronic research databases relevant to the DP are available to doctoral candidates and teachers.",
+    "Q6.1.6": "Financial support for international conference attendance is available to doctoral candidates and staff on a competitive basis.",
+
+    "Q7.1.1": "The doctoral information system records core training and progression data and supports management reporting.",
+    "Q7.1.2": "An annual analysis of doctoral candidate development, performance, and satisfaction is produced.",
+    "Q7.1.3": "An analysis of graduate placement and career outcomes is produced periodically.",
+    "Q7.1.4": "Management decisions about the DP are documented and follow from the institution's QA analyses.",
+    "Q7.1.5": "Information about doctoral candidate progression is shared with stakeholders within the institutional reporting framework.",
+    "Q7.1.6": "Reporting outputs are archived and accessible for external review.",
+
+    "Q8.1.1": "Programme information is published on the institutional website in Bulgarian and English in full and timely form.",
+    "Q8.1.2": "Admission requirements and procedures are clear, accessible, and publicly documented.",
+    "Q8.1.3": "Mobility opportunities for doctoral candidates are advertised in advance each semester.",
+    "Q8.1.4": "Public dissemination events for research and creative output are organised regularly.",
+
+    "Q9.1.1": "Annual internal audits cover the full doctoral programme — curriculum documentation, training quality, and administrative services.",
+    "Q9.1.2": "Audit findings drive systematic corrective action through documented analyses.",
+    "Q9.1.3": "Decisions stemming from audit analyses are logged and tracked to closure.",
+
+    "Q10.1.1": "External audits and self-assessments have informed the current improvement plan; their results are documented and acted upon.",
+    "Q10.1.2": "External evaluations by certifying bodies other than NEAA have been commissioned and considered.",
+    "Q10.1.3": "Action plans from previous external reviews are documented, reported on, and brought to completion."
+  },
+
+  "n_indicators": {
+    "N1.1.1": "Number of internal quality audits assessing quality and the functioning of curricula in the DP, since the last accreditation.",
+    "N1.1.2": "Number of documented procedures for preventing discrimination, since the last accreditation.",
+
+    "N2.1.1": "Number of academics from other institutions, whose profile matches the DP area, participating in preparing the DP's training documentation.",
+    "N2.1.2": "Number of analyses leading to updates of the DP training documentation.",
+    "N2.1.3": "Relative share of research activity in the doctoral candidate's individual study plan.",
+    "N2.1.4": "Relative share of mandatory and elective subjects in the DP with updated or new content adopted following analysis.",
+    "N2.1.5": "Relative share of specialities in the DP delivered in a foreign language.",
+    "N2.1.6": "Relative share of specialities in the DP delivered jointly with foreign universities, including European consortia.",
+
+    "N3.1.1": "Number of innovative-method seminars and supervised research labs delivered per year.",
+    "N3.1.2": "Number of conducted analyses of doctoral candidates' satisfaction with the DP.",
+    "N3.1.3": "Number of formal supervisor-training events delivered to academic supervisors.",
+    "N3.1.4": "Relative share of doctoral candidates in the DP receiving financial support for research activity.",
+    "N3.1.5": "Financial resources used for supporting the research activity of doctoral candidates in the DP.",
+
+    "N4.1.1": "Number of applicants per advertised doctoral place.",
+    "N4.1.2": "Number of doctoral candidates enrolled in the DP (and ratio of study forms).",
+    "N4.1.3": "Relative share of doctoral candidates who defended their dissertation, compared to the total enrolled.",
+    "N4.1.4": "Relative share of doctoral graduates continuing an academic career after successful defence, vs total defended.",
+    "N4.1.5": "Number of incoming mobility instances in the DP.",
+    "N4.1.6": "Number of outgoing mobility instances in the DP.",
+    "N4.1.7": "Average annual publications per doctoral candidate in the DP, including refereed/indexed outputs.",
+    "N4.1.8": "Average annual conference / forum participations per doctoral candidate in the DP.",
+    "N4.1.9": "Average annual participations in research projects per doctoral candidate in the DP.",
+    "N4.1.10": "Relative share of doctoral candidates in the DP receiving awards for research or creative activity.",
+
+    "N5.1.1": "Number of habilitated staff on primary contract whose qualification is in the area of the DP.",
+    "N5.1.2": "Number of non-habilitated staff on primary contract with a doctoral degree whose qualification is in the area of the DP.",
+    "N5.1.3": "Relative share of qualified staff in the DP area who serve as academic supervisors.",
+    "N5.1.4": "Number of newly hired teaching staff in the DP area in the period.",
+    "N5.1.5": "Average annual training events attended by DP staff for professional development.",
+    "N5.1.6": "Number of DP staff with international research stays during the period.",
+    "N5.1.7": "Number of joint appointments between the institution and external research organisations.",
+
+    "N5.2.1": "Average annual publications in journals indexed in WoS and Scopus.",
+    "N5.2.2": "Average annual publications in journals indexed and refereed in field-specific databases.",
+    "N5.2.3": "Average annual publications in journals refereed in the NACID national reference list.",
+    "N5.2.4": "Average annual publications in non-refereed journals.",
+    "N5.2.5": "Average annual monographs published after scientific peer review.",
+    "N5.2.6": "Average annual book chapters in peer-reviewed edited volumes.",
+    "N5.2.7": "Average annual participations in national academic forums (provable with output: publication, presentation, poster, certificate).",
+    "N5.2.8": "Average annual participations in international academic forums (provable with output: publication, presentation, poster, certificate).",
+    "N5.2.9": "Average citation index (for both research and creative activity).",
+    "N5.2.10": "Average annual leading (solo) creative performances.",
+    "N5.2.11": "Average annual realised authored creative products.",
+    "N5.2.12": "Average annual short authored creative products.",
+    "N5.2.13": "Average annual supporting creative performances or participation in collective creative products.",
+    "N5.2.14": "Average annual exhibitions or curated showings of staff creative work.",
+    "N5.2.15": "Average annual external creative awards received by staff.",
+
+    "N6.1.1": "Relative share of workspaces (vs total doctoral candidates) in laboratories, ateliers, and other DP-specific spaces with specialised equipment.",
+    "N6.1.2": "Relative share of lecture halls and seminar rooms (vs total) equipped for DP training.",
+    "N6.1.3": "Number of specialised software licences and IT tools available to doctoral candidates.",
+    "N6.1.4": "Number of curated educational resources (e-learning modules, video lectures) available to doctoral candidates.",
+    "N6.1.5": "Number of newly acquired scientific titles (paper or electronic), accessible to doctoral candidates through the university library system.",
+    "N6.1.7": "Number of paid subscriptions to full-text electronic research databases for the DP, accessible to candidates and teachers.",
+
+    "N7.1.1": "Number of dashboards or structured reports produced by the doctoral information system per year.",
+    "N7.1.2": "Average annual analyses of development, success rate, and satisfaction of doctoral candidates with DP training quality.",
+    "N7.1.3": "Average annual analyses of doctoral graduate placement outcomes.",
+    "N7.1.4": "Average annual management decisions for improving DP training quality, based on study analyses.",
+
+    "N8.1.1": "Number of public information pages about the DP maintained on the institutional website.",
+    "N8.1.2": "Average annual updates to public DP information pages.",
+    "N8.1.3": "Number of mobility places for DP doctoral candidates publicly advertised.",
+    "N8.1.4": "Average annual public events organised by the institution to present staff and student research and creative output.",
+
+    "N9.1.1": "Average annual internal audits of training documentation, training quality, and administrative service in the DP.",
+    "N9.1.2": "Average annual analyses based on results of the audits conducted.",
+    "N9.1.3": "Average annual management decisions concerning training documentation, training quality, and administrative service in the DP, taken in response to the analyses.",
+
+    "N10.1.1": "Average annual self-assessments and external audits / evaluations of the DP, as a result of which the institution adopted and is implementing an action plan.",
+    "N10.1.2": "Average annual external audits / evaluations of the DP by certifying organisations other than NEAA."
+  }
+}

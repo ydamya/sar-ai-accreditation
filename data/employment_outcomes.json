@@ -1,0 +1,61 @@
+{
+  "description": "Graduate employment outcomes survey results, by cohort year",
+  "survey_method": "Annual structured follow-up at 6 and 18 months post-defence (NACID + institutional alumni office)",
+  "cohorts": [
+    {
+      "cohort_year": 2019,
+      "graduates": 8,
+      "respondents": 7,
+      "academic_career_pct": 32,
+      "research_position_pct": 25,
+      "industry_pct": 18,
+      "public_sector_pct": 14,
+      "unemployed_pct": 11,
+      "field_match_pct": 81
+    },
+    {
+      "cohort_year": 2020,
+      "graduates": 9,
+      "respondents": 8,
+      "academic_career_pct": 34,
+      "research_position_pct": 26,
+      "industry_pct": 19,
+      "public_sector_pct": 13,
+      "unemployed_pct": 8,
+      "field_match_pct": 83
+    },
+    {
+      "cohort_year": 2021,
+      "graduates": 10,
+      "respondents": 9,
+      "academic_career_pct": 36,
+      "research_position_pct": 28,
+      "industry_pct": 17,
+      "public_sector_pct": 12,
+      "unemployed_pct": 7,
+      "field_match_pct": 85
+    },
+    {
+      "cohort_year": 2022,
+      "graduates": 11,
+      "respondents": 10,
+      "academic_career_pct": 39,
+      "research_position_pct": 27,
+      "industry_pct": 18,
+      "public_sector_pct": 10,
+      "unemployed_pct": 6,
+      "field_match_pct": 86
+    },
+    {
+      "cohort_year": 2023,
+      "graduates": 9,
+      "respondents": 8,
+      "academic_career_pct": 38,
+      "research_position_pct": 28,
+      "industry_pct": 19,
+      "public_sector_pct": 9,
+      "unemployed_pct": 6,
+      "field_match_pct": 87
+    }
+  ]
+}
