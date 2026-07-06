@@ -212,6 +212,6 @@ python scripts/refresh_default_dataset.py
 
 ## Licence and scope
 
-Built as a master's-thesis prototype. Not a production institutional
+Built as a bachelor's-thesis prototype. Not a production institutional
 deployment — see *What is real vs. illustrative* above and the limitations
 discussion in the accompanying thesis document.
